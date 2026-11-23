@@ -69,6 +69,7 @@ h2 { font-size: clamp(1.45rem, 3.4vw, 2.05rem); font-weight: 800; }
 h3 { font-size: 1.18rem; font-weight: 700; }
 p { margin: 0; }
 [id] { scroll-margin-top: 72px; }
+@media (min-width: 721px) and (max-width: 1180px) { [id] { scroll-margin-top: 96px; } }
 .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
 @media (min-width: 700px) { .wrap { padding-inline: 28px; } }
 .prose { display: grid; gap: 0.85rem; text-wrap: pretty; }
@@ -94,6 +95,20 @@ p { margin: 0; }
 .bar nav a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
 .bar nav.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 .bar .progress { height: 3px; width: 0; background: var(--treated); transition: width .1s linear; }
+.chap-toggle { display: none; }
+/* V29: desktop shows every tab (wraps to a second line rather than hiding the last one); phone uses a Sections menu instead of a sideways-scrolling strip */
+@media (min-width: 721px) { .bar .wrap { max-width: 1320px; } .bar nav { flex-wrap: wrap; overflow: visible; row-gap: 2px; } .bar nav.more { -webkit-mask-image: none; mask-image: none; } }
+@media (max-width: 720px) {
+  .bar .wrap { position: relative; }
+  .chap-toggle { display: inline-flex; align-items: center; gap: 6px; font: 700 0.86rem/1 var(--f-body); padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; flex: none; }
+  .chap-toggle::after { content: ""; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid currentColor; }
+  .chap-toggle[aria-expanded="true"]::after { border-top: 0; border-bottom: 6px solid currentColor; }
+  .bar nav { display: none; }
+  .bar.open nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: calc(100% + 1px); left: 8px; right: 8px; overflow: visible; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px 0; -webkit-mask-image: none; mask-image: none; }
+  .bar.open nav a { font-size: 1rem; padding: 11px 16px; }
+  .bar.open nav a[aria-current="true"] { box-shadow: inset 3px 0 0 var(--accent); }
+  .bar-actions { margin-left: auto; }
+}
 .bar-actions { display: inline-flex; align-items: center; gap: 10px; flex: none; }
 .units { display: inline-flex; align-items: center; gap: 8px; }
 .units .u-main { font: 700 0.86rem/1 var(--f-body); padding: 8px 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); cursor: pointer; }
@@ -402,11 +417,12 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
 </style>
 </head>
 <body>
-<noscript><p style="max-width:68ch;margin:24px auto;padding:0 16px;font:1rem/1.6 sans-serif">Two neighboring watersheds in central Oregon, one with its western juniper cut in 2005 and one left alone. After 10 measured summers and 32 water years of streamflow records, the cut watershed had 3.2 times its earlier yearly streamflow, about 45% more water in the root zone and 2.7 times more grass and forbs. Field results from the OSU Ecohydrology Lab. Turn on JavaScript to interact with the charts and scale translator.</p></noscript>
+<noscript><p style="max-width:68ch;margin:24px auto;padding:0 16px;font:1rem/1.6 sans-serif">Two neighboring watersheds in central Oregon, one with its western juniper cut in 2005 and one left alone. After 10 measured summers and 32 water years of streamflow records, the cut watershed had 3.2 times its earlier yearly streamflow, about 45% more water in the top 20 inches of soil (where most roots draw water) and 2.7 times more grass and forbs (wildflowers and other non-woody broadleaf plants). Field results from the OSU Ecohydrology Lab. Turn on JavaScript to interact with the charts and scale translator.</p></noscript>
 <div id="tip" hidden></div>
 
 <div class="bar">
   <div class="wrap">
+    <button type="button" class="chap-toggle" id="chapToggle" aria-expanded="false" aria-controls="chapters">Sections</button>
     <nav aria-label="Chapters" id="chapters">
       <a href="#photos">Before &amp; after</a>
       <a href="#wateruse">Water use</a>
@@ -437,7 +453,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
     <div class="eyebrow">Camp Creek Paired Watershed Study &middot; central Oregon &middot; 1994 to 2026</div>
     <h1>What happens to the water when juniper is cut?</h1>
     <p class="formal">The Ecological and Hydrological Response to Western Juniper Control<span>Ecohydrology Lab, Oregon State University</span></p>
-    <p class="lede">Three decades of paired-watershed monitoring show lasting gains in soil water, forage, drought-season springflow, and normal-to-wet-year streamflow after western juniper removal.</p>
+    <p class="lede">Three decades of measurements in two neighboring watersheds, one with its juniper cut and one left uncut for comparison, show lasting gains in soil water, forage, springflow in dry years, and streamflow in normal and wet years after western juniper removal.</p>
   </div>
 </header>
 
@@ -447,11 +463,11 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
       <div class="prose">
         <div class="eyebrow">Why juniper matters across Oregon</div>
         <h2>A tenfold expansion across western rangelands</h2>
-        <p>Western juniper (<i>Juniperus occidentalis</i>) once grew mostly on rocky ridges where fire seldom reached. Over the past 130 years, its range expanded roughly tenfold—from about <span id="introFrom"></span> to around <span id="introTo"></span> across central and eastern Oregon and adjoining states, shifting sagebrush steppe into woodland and intensifying water scarcity in a drying climate.</p>
+        <p>Western juniper (<i>Juniperus occidentalis</i>) once grew mostly on rocky ridges where fire seldom reached. Since the late 1800s, its range expanded roughly tenfold—from about <span id="introFrom"></span> to around <span id="introTo"></span> across central and eastern Oregon and adjoining states, shifting sagebrush steppe into woodland and intensifying water scarcity in a drying climate.</p>
       </div>
-      <div class="spread" aria-label="Western juniper area, about 130 years ago and today">
+      <div class="spread" aria-label="Western juniper area, late 1800s and today">
         <div class="eyebrow">Western juniper range</div>
-        <div class="row"><b id="introFromBig"></b><span class="muted small">about 130 years ago</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div>
+        <div class="row"><b id="introFromBig"></b><span class="muted small">late 1800s</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div>
         <div class="row"><b id="introToBig"></b><span class="muted small">today</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
         <p class="hint">Roughly a tenfold increase. Bars drawn to scale. Source: Miller et al. 2005, OSU Agricultural Experiment Station Technical Bulletin 152.</p>
       </div>
@@ -477,15 +493,15 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
   <div class="wrap">
     <ul class="statstrip">
       <li><b>32 years</b><span>of continuous monitoring (established 1993; monitoring began 1994)</span></li>
-      <li><b>2 watersheds</b><span>side by side: Mays (cut) and Jensen (untreated control)</span></li>
+      <li><b>2 watersheds</b><span>side by side: Mays (juniper cut) and Jensen (left uncut, for comparison)</span></li>
       <li><b>About <data id="cutPct"></data></b><span>of Mays juniper canopy cut in autumn 2005</span></li>
       <li><b>21 water years</b><span>of post-treatment streamflow records (2006 to 2026)</span></li>
     </ul>
     <figure class="timeline" role="img" aria-label="Timeline: site established 1993, monitoring began 1994; streamflow measured in 11 water years before the autumn 2005 cut (1995 to 2005) and 21 water years after (2006 to 2026).">
       <div class="tl-bar"><span class="tl-pre" id="tlPre">11 water years before the cut (1995&ndash;2005)</span><span class="tl-post" id="tlPost">21 water years after (2006&ndash;2026)</span></div>
-      <div class="tl-ticks"><span>1994<br>monitoring begins</span><span>2005<br>juniper cut on Mays</span><span>2026<br>WY 2026 complete</span></div>
+      <div class="tl-ticks"><span>1994<br>monitoring begins</span><span>2005<br>juniper cut on Mays</span><span>2026<br>records through Sep 2026</span></div>
     </figure>
-    <p class="tl-note">All yearly values use the hydrological water year (October to September, named for the year it ends; WY 2026 = Oct 2025 to Sep 2026) because winter snow and spring melt drive runoff. Streamflow flumes began recording in January 1995.</p>
+    <p class="tl-note">Years on this page are &ldquo;water years&rdquo;: October to September, named for the year they end (water year 2026, or WY 2026, = October 2025 to September 2026). Counting this way keeps one winter&rsquo;s snow and the spring runoff it feeds in the same year. Streamflow flumes began recording in January 1995.</p>
     <svg class="ridge" id="ridge" viewBox="0 0 1000 150" role="img" aria-label="Drawing of two neighboring hillsides: Mays on the left with sagebrush and grass, Jensen on the right covered in western juniper."></svg>
     <div class="ridge-cap"><span><span class="sw sw-t"></span>Mays: juniper cut in autumn 2005</span><span><span class="sw sw-c"></span>Jensen: left uncut</span></div>
   </div>
@@ -818,7 +834,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
     </div>
 
     <article class="xcard" id="xRetreat">
-      <div class="xhead"><h3>1. Secondary treatment planned: juniper is returning on Mays</h3><span class="tab">Sapling surveys, 2005 to 2026</span></div>
+      <div class="xhead"><h3>1. Follow-up cutting (secondary treatment) planned: juniper is returning on Mays</h3><span class="tab">Sapling surveys, 2005 to 2026</span></div>
       <p class="xtake" id="rtTake"></p>
       <div class="multi">
         <figure class="ba">
@@ -1091,17 +1107,18 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     const ST = DATA.sites, V = DATA.v2, F = V.streamflow, sp = DATA.maysSaplings, s0 = sp[0], s1 = sp[sp.length - 1], T = V.soil.top50, S = DATA.springs, CB = DATA.carbon, JS = V.jensen_stand, MS = V.mays_stand;
     const spD = v => eng() ? fmt(Math.round(v * HA_PER_AC), 0) : fmt(Math.round(v), 0);
     const LPM = 3.78541;
-    const spVal = eng() ? fmt(S.dryMin30, 1) + ' gpm' : fmt(S.dryMin30 * LPM, 1) + ' L/min';
+    const afTxt = a => eng() ? fmt(a, 1) + ' acre-feet' : fmt(a * AF_M3 / 1000, 1) + ' thousand m³';
+    const spVal = eng() ? fmt(S.dryMin30, 1) + ' gal/min' : fmt(S.dryMin30 * LPM, 1) + ' L/min';
     const P = {
       springs: ['Springs and groundwater', spVal, `Mays spring kept running in dry years; Jensen dropped to zero in ${S.jZero} of ${S.nPost} years.`, '#cSprings'],
-      soil: ['Soil moisture', `${fmt(T.mays, 1)}% vs ${fmt(T.jensen, 1)}%`, `About ${fmt(T.mays / T.jensen * 100 - 100, 0)}% more soil water on Mays in all ${V.soil.years.length} measured summers (${eng() ? 'top 20 in' : 'top 50 cm'}).`, '#cSoil'],
-      herb: ['Vegetation response', `${fmt(DATA.herbRatio, 1)}×`, `More grass and forbs on Mays (+${herbTxt(DATA.herbDiff).replace('+', '')} on average) in every survey year.`, '#cVeg'],
-      flow: ['Streamflow', `${fmt(F.mays.post_mean_acft / F.mays.pre_mean_acft, 1)}×`, `Higher yearly streamflow on Mays after the cut, concentrated in normal and wet years.`, '#explore'],
-      sapl: ['Secondary treatment', `${spD(s0.v)} → ${spD(s1.v)}`, `Young junipers per ${eng() ? 'acre' : 'ha'} on Mays (${s0.y}–${s1.y}). Plan for follow-up treatment.`, '#xRetreat'],
+      soil: ['Soil moisture', `${fmt(T.mays, 1)}% vs ${fmt(T.jensen, 1)}%`, `Water as a share of soil volume, Mays vs Jensen: about ${fmt(T.mays / T.jensen * 100 - 100, 0)}% more soil water on Mays in all ${V.soil.years.length} measured summers (${eng() ? 'top 20 inches' : 'top 50 cm'} of soil, where most roots draw water).`, '#cSoil'],
+      herb: ['Vegetation response', `${fmt(DATA.herbRatio, 1)}×`, `More grass and forbs (wildflowers and other non-woody broadleaf plants) on Mays (+${herbTxt(DATA.herbDiff).replace('+', '')} on average) in every survey year.`, '#cVeg'],
+      flow: ['Streamflow', `${fmt(F.mays.post_mean_acft / F.mays.pre_mean_acft, 1)}×`, `Mays's average yearly streamflow after the cut compared with before it (${afTxt(F.mays.pre_mean_acft)} a year in 1995–2005 vs ${afTxt(F.mays.post_mean_acft)} in 2006–2026). Uncut Jensen rose ${fmt(F.jensen.post_mean_acft / F.jensen.pre_mean_acft, 1)}× over the same years. Most of the gain came in normal and wet years.`, '#explore'],
+      sapl: ['Follow-up cutting', `${spD(s0.v)} → ${spD(s1.v)}`, `Young junipers per ${eng() ? 'acre' : 'ha'} on Mays (${s0.y}–${s1.y}). Plan for follow-up treatment.`, '#xRetreat'],
       /* V24: gallons per acre (lab decision, 130th chat), acre-feet in the sentence */
       stand: ['Juniper water use', eng() ? `${fmt(Math.round(JS.gal_per_acre_yr / 1000) * 1000, 0)} vs ${fmt(Math.round(MS.gal_per_acre_yr / 1000) * 1000, 0)}` : `${fmt(Math.round(JS.mm_per_yr) * 10, 0)} vs ${fmt(Math.round(MS.mm_per_yr) * 10, 0)}`, eng() ? `gallons per acre a year used by juniper: uncut Jensen vs. treated Mays (${fmt(JS.acft_per_acre_yr, 2)} vs ${fmt(MS.acft_per_acre_yr, 2)} acre-feet).` : `m³ per hectare a year used by juniper: uncut Jensen vs. treated Mays.`, '#wateruse'],
       long: ['Long-lasting results', '21 yrs post-cut', `Lasting soil, forage, spring, and flow gains even as regional precipitation declined.`, '#explore'],
-      scale: ['New study sites', `${fmt(ST.clover_ac / ST.mays_ac, 0)}× & ${fmt(ST.drewsey_cut_ac / ST.mays_ac, 0)}× Mays`, `Expanding Camp Creek's design to Clover Creek (${fmt(ST.clover_ac, 0)} ac) and Drewsey, where Mule Creek and Otis are cut (${fmt(ST.drewsey_cut_ac, 0)} ac) and Coal Mine is the uncut control.`, '#scaling'],
+      scale: ['New study sites', `${fmt(ST.clover_ac / ST.mays_ac, 0)}× & ${fmt(ST.drewsey_cut_ac / ST.mays_ac, 0)}× Mays`, `Expanding Camp Creek's design to Clover Creek (${eng() ? fmt(ST.clover_ac, 0) + ' ac' : fmt(Math.round(ST.clover_ac * HA_PER_AC), 0) + ' ha'}) and Drewsey, where Mule Creek and Otis are cut (${eng() ? fmt(ST.drewsey_cut_ac, 0) + ' ac' : fmt(Math.round(ST.drewsey_cut_ac * HA_PER_AC), 0) + ' ha'}) and Coal Mine is left uncut for comparison.`, '#scaling'],
       carbon: ['Soil carbon', `${CB.belowground_share_pct.mays}% underground`, `About the same total ecosystem carbon ${CB.years_after_cut} years after the cut, more of it underground; +${fmt((CB.derived.surface_carbon_2024_mays_over_jensen - 1) * 100, 0)}% surface soil carbon by 2024.`, '#xCarbon'],
       sat: ['Satellite imagery and field data', 'Trees yes, water no', `Satellite images tracked the 2005 cut but missed streamflow, soil, and forage gains.`, '#xSat'],
       air: ['Juniper cover change', `${DATA.aerial.c2004}% → ${DATA.aerial.c2006}%`, `of the ground under juniper crowns on Mays, 2004 to 2006 (aerial photos): about ${DATA.aerial.cut5}% of the canopy cut.`, '#photos'],
@@ -1252,7 +1269,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     });
     $('chFlow').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Average net extra streamflow on Mays by weather year class">${s}</svg>`;
     const th = DATA.thresholds;
-    $('flowMore').innerHTML = `<p>Net extra streamflow = post-cut (Mays minus Jensen) minus the small pre-cut difference (${flowTxt(DATA.flowPreDiff, true)}/yr, 1995–2005). That is why net gain (+11.1 ac-ft) is slightly smaller than Mays's raw before/after jump (6.2 &rarr; 19.7 ac-ft, 3.2&times;).</p><p>Weather classes use water-year precipitation: dry &lt; ${eng() ? fmt(th.dry / MM_IN, 1) + ' in' : th.dry + ' mm'}, wet &gt; ${eng() ? fmt(th.wet / MM_IN, 1) + ' in' : th.wet + ' mm'}.</p>`;
+    $('flowMore').innerHTML = `<p>Net extra streamflow = post-cut (Mays minus Jensen) minus the small pre-cut difference (${flowTxt(DATA.flowPreDiff, true)}/yr, 1995–2005). That is why net gain (${volTxt(G.all, true)} a year) is slightly smaller than Mays's raw before/after jump (${fmt(DATA.v2.streamflow.mays.pre_mean_acft * (eng() ? 1 : AF_M3 / 1000), 1)} &rarr; ${fmt(DATA.v2.streamflow.mays.post_mean_acft * (eng() ? 1 : AF_M3 / 1000), 1)} ${eng() ? 'ac-ft' : 'thousand m³'}, ${fmt(DATA.v2.streamflow.mays.post_mean_acft / DATA.v2.streamflow.mays.pre_mean_acft, 1)}&times;).</p><p>Weather classes use water-year precipitation: dry &lt; ${eng() ? fmt(th.dry / MM_IN, 1) + ' in' : th.dry + ' mm'}, wet &gt; ${eng() ? fmt(th.wet / MM_IN, 1) + ' in' : th.wet + ' mm'}.</p>`;
   }
 
   function renderSprings() {
@@ -1622,6 +1639,14 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
   const barNav = document.querySelector('.bar nav');
   const barMore = () => barNav.classList.toggle('more', barNav.scrollLeft + barNav.clientWidth < barNav.scrollWidth - 4);
   barNav.addEventListener('scroll', barMore, { passive: true });
+  /* V29: phone Sections menu */
+  const chapBtn = $('chapToggle'), barEl = document.querySelector('.bar');
+  const chapOpen = o => { barEl.classList.toggle('open', o); chapBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  chapBtn.addEventListener('click', () => chapOpen(!barEl.classList.contains('open')));
+  barNav.addEventListener('click', e => { if (e.target.closest('a')) chapOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && barEl.classList.contains('open')) { chapOpen(false); chapBtn.focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.bar')) chapOpen(false); });
+  barEl.addEventListener('focusout', e => { const t = e.relatedTarget; if (t && (t === chapBtn || barNav.contains(t))) return; if (t || !barEl.contains(document.activeElement)) chapOpen(false); });
   const chapLinks = [...document.querySelectorAll('#chapters a')], chapSecs = chapLinks.map(a => document.querySelector(a.getAttribute('href')));
   let chapCur = -2, chapTick = false;
   function onChapScroll() {
