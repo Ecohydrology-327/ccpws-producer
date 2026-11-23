@@ -13,7 +13,9 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>document.querySelectorAll('link[rel=preload][as=style]').forEach(function(l){l.rel='stylesheet'})</script>
 <style>
 :root {
   --bg: #F5EFDF;
@@ -573,7 +575,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
         <figcaption id="capLargeStump"></figcaption>
       </figure>
       <figure class="photo">
-        <div class="frame tall"><img loading="lazy" decoding="async" src="img/juniper_sapflow_stand.jpg" width="1400" height="1050" alt="A juniper stand of saplings and mature trees with a solar-powered data logger and sap-flow sensor conduits."></div>
+        <div class="frame tall"><img loading="lazy" decoding="async" src="img/juniper_sapflow_stand.jpg" width="1200" height="900" alt="A juniper stand of saplings and mature trees with a solar-powered data logger and sap-flow sensor conduits."></div>
         <figcaption><b>Measuring tree water use</b>Sap-flow sensors on saplings and mature trees, logged alongside precipitation, canopy interception, and soil moisture.</figcaption>
       </figure>
     </div>
@@ -600,7 +602,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
       <details class="more fold"><summary>More detail: canopy interception, soil moisture under vs. between trees, and new sensors</summary><div class="in">
         <div class="two">
           <figure class="wide-fig" style="margin:0">
-            <div class="pic"><img loading="lazy" decoding="async" src="img/canopy_soil_moisture_sensors.jpg" width="1201" height="977" alt="Mature juniper and data logger at the Jensen valley site with soil-moisture sensor columns under and between canopies."></div>
+            <div class="pic"><img loading="lazy" decoding="async" src="img/canopy_soil_moisture_sensors.jpg" width="1200" height="976" alt="Mature juniper and data logger at the Jensen valley site with soil-moisture sensor columns under and between canopies."></div>
             <figcaption id="canopyCap"></figcaption>
           </figure>
           <div class="prose" id="wuCanopy"></div>
@@ -837,7 +839,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
       <div class="xhead"><h3 id="scaleHead">2. Scaling up: Clover Creek and Drewsey</h3><span class="tab">Started 2023 &middot; Crook &amp; Harney Counties</span></div>
       <p class="xtake" id="scaleTake"></p>
       <figure class="wide-fig">
-        <div class="pic"><img loading="lazy" decoding="async" src="img/scaling_up_drewsey.jpg" width="1802" height="1101" alt="To-scale outlines of Camp Creek, Clover Creek, and Drewsey watersheds alongside flume and evapotranspiration tower photos."></div>
+        <div class="pic"><img loading="lazy" decoding="async" src="img/scaling_up_drewsey.jpg" width="1600" height="978" alt="To-scale outlines of Camp Creek, Clover Creek, and Drewsey watersheds alongside flume and evapotranspiration tower photos."></div>
         <figcaption class="small muted">Study sites drawn to the same scale, with active streamflow flume and evapotranspiration tower installations in Drewsey. Acre labels in this graphic are earlier project figures; the text above uses the lab's watershed outlines.</figcaption>
       </figure>
     </article>
@@ -889,7 +891,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
     <details class="more fold"><summary>Site map, instrumentation, and systems approach</summary><div class="in">
       <figure class="wide-fig" id="sitemap">
         <div class="prose"><h3>Study site and instrumentation</h3></div>
-        <div class="pic"><img loading="lazy" decoding="async" src="img/site_map.jpg" width="1800" height="1034" alt="Aerial view of Jensen and Mays watersheds outlined in red above West Fork Camp Creek, marking gauges, soil moisture, ET, weather, springflow, and wells."></div>
+        <div class="pic"><img loading="lazy" decoding="async" src="img/site_map.jpg" width="1200" height="689" alt="Aerial view of Jensen and Mays watersheds outlined in red above West Fork Camp Creek, marking gauges, soil moisture, ET, weather, springflow, and wells."></div>
         <figcaption>Jensen (uncut) and Mays (cut) drain toward West Fork Camp Creek and the riparian meadow below. Imagery: Google Earth.</figcaption>
       </figure>
       <div class="systems" id="systems">
@@ -1101,7 +1103,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
       long: ['Long-lasting results', '21 yrs post-cut', `Lasting soil, forage, spring, and flow gains even as regional precipitation declined.`, '#explore'],
       scale: ['New study sites', `${fmt(ST.clover_ac / ST.mays_ac, 0)}× & ${fmt(ST.drewsey_cut_ac / ST.mays_ac, 0)}× Mays`, `Expanding Camp Creek's design to Clover Creek (${fmt(ST.clover_ac, 0)} ac) and Drewsey, where Mule Creek and Otis are cut (${fmt(ST.drewsey_cut_ac, 0)} ac) and Coal Mine is the uncut control.`, '#scaling'],
       carbon: ['Soil carbon', `${CB.belowground_share_pct.mays}% underground`, `About the same total ecosystem carbon ${CB.years_after_cut} years after the cut, more of it underground; +${fmt((CB.derived.surface_carbon_2024_mays_over_jensen - 1) * 100, 0)}% surface soil carbon by 2024.`, '#xCarbon'],
-      sat: ['Satellite imagery and field data', 'Trees yes, water no', `Free satellites tracked the 2005 cut but missed streamflow, soil, and forage gains.`, '#xSat'],
+      sat: ['Satellite imagery and field data', 'Trees yes, water no', `Satellite images tracked the 2005 cut but missed streamflow, soil, and forage gains.`, '#xSat'],
       air: ['Juniper cover change', `${DATA.aerial.c2004}% → ${DATA.aerial.c2006}%`, `of the ground under juniper crowns on Mays, 2004 to 2006 (aerial photos): about ${DATA.aerial.cut5}% of the canopy cut.`, '#photos'],
       translator: ['Scale translator', eng() ? '287 to 20,000 ac' : '20 to 8,094 ha', `Translate Camp Creek's measured rates to 640 ac, Clover Creek, or Drewsey project scales.`, '#scale-tool']
     };
@@ -1528,7 +1530,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     $('takeBody').innerHTML = `<p><strong>1. Lasting return on investment in a drying climate.</strong> Twenty-one years after cutting juniper on Mays, soil moisture, forage, drought-season springflow, and normal-to-wet-year streamflow all remain higher than on uncut Jensen—even as regional precipitation declined since ${DATA.explore.climate.y0}.</p>
       <p><strong>2. Set realistic weather expectations.</strong> Extra water refills the soil sponge first (<em>green water</em>) and reaches streams second (<em>blue water</em>). Cutting juniper strengthens drought resilience in soils and springs, but does not manufacture streamflow in dry years.</p>
       <p><strong>3. Budget for follow-up maintenance.</strong> Saplings are re-establishing on Mays and growing taller; because mature trees use ~28&times; more water than saplings, grant programs and land managers should plan follow-up treatment; on Mays it is planned about two decades after the 2005 cut.</p>
-      <p><strong>4. Ground monitoring still matters.</strong> Free satellite maps detect tree removal well, but missed Mays's soil, forage, and streamflow gains—making long-term field sites like Camp Creek, Clover Creek, and Drewsey essential for calibrating regional models.</p>`;
+      <p><strong>4. Ground monitoring still matters.</strong> Satellite images detect tree removal well, but missed Mays's soil, forage, and streamflow gains—making long-term field sites like Camp Creek, Clover Creek, and Drewsey essential for calibrating regional models.</p>`;
 
     const sp = DATA.maysSaplings, Z = DATA.maysSapSize, ac = eng();
     $('rtUnit').textContent = ac ? 'acre' : 'hectare';
@@ -1571,7 +1573,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     const LC = DATA.lidarCheck;
     $('satSub3').textContent = `Airborne LiDAR is sharper: checked against ${LC.n_big} large Mays junipers measured in the field in fall 2026, its tree heights were typically within about ${eng() ? fmt(LC.rmse_big / 0.3048, 1) + " ft" : fmt(LC.rmse_big, 1) + " m"} and its crowns about ${fmt(LC.crown_diff_pct, 0)}% too large. It missed the junipers shorter than about ${eng() ? '16 ft' : '5 m'}, the regrowth a follow-up treatment targets, so field surveys are still needed for those.`;
     const RB = DATA.rb;
-    $('satSub1').textContent = `Free satellite maps (Rangeland Analysis Platform) picked up the 2005 cut cleanly—showing tree cover down ${RB.rapDrop2007}% by 2007, close to our ${RB.aerialDrop}% aerial-photo measurement. Satellites can reliably locate and date juniper treatments statewide.`;
+    $('satSub1').textContent = `Satellite images (Rangeland Analysis Platform) picked up the 2005 cut cleanly—showing tree cover down ${RB.rapDrop2007}% by 2007, close to our ${RB.aerialDrop}% aerial-photo measurement. Satellites can reliably locate and date juniper treatments statewide.`;
     $('satSub2').textContent = `However, the same satellite tools missed Mays's extra streamflow, wetter soil, and added forage—and OpenET water-use estimates under juniper ran ${fmt(RB.juniperRatioLo, 1)} to ${fmt(RB.juniperRatioHi, 1)}× what our ground sensors measured. Field measurements remain essential for calibrating regional models.`;
   }
 
