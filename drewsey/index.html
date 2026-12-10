@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drewsey juniper watersheds - OSU Ecohydrology Lab</title>
+<meta name="description" content="Preliminary public overview of the Drewsey juniper watershed study (Mule, Otis and Coal Mine creeks, Harney County, Oregon) by the OSU Ecohydrology Lab: study design, BLM juniper cutting on record, satellite tree cover, precipitation and evapotranspiration before cutting.">
+<meta name="claude:search" content="Preliminary public overview of the Drewsey juniper watershed study (Mule, Otis and Coal Mine creeks, Harney County, Oregon) by the OSU Ecohydrology Lab: study design, BLM juniper cutting on record, satellite tree cover, precipitation and evapotranspiration before cutting.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/* Shared style for the site dashboards (dashboard/shared, NEXT-SITE a). Read by every site manifest as data block SITECSS. */
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--accent:#0d9488;--accent-d:#0f766e}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);margin:0}
+.font-display{font-family:"Outfit",sans-serif}
+.progbar{background:#0f172a;color:#cbd5e1;font-size:12px;padding:6px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.progbar a{color:#5eead4;text-decoration:none}.progbar a:hover{text-decoration:underline}
+.progbar .here{color:#fff;font-weight:700}.progbar .off{color:#64748b}
+.tabbtn{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);background:transparent;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.tabbtn:hover{background:#f1f5f9}.tabbtn.active{background:var(--accent);color:#fff}
+.tab{display:none}.tab.active{display:block}
+.card{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-family:"Outfit",sans-serif;font-size:28px;font-weight:800;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+h2.sec{font-family:"Outfit",sans-serif;font-weight:800;font-size:22px;margin:0 0 6px}
+h3.sub{font-weight:800;font-size:16px;margin:0 0 8px}
+.note{font-size:12px;color:var(--muted)}
+.src{font-size:11px;color:#64748b;border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th{background:#f1f5f9;text-align:left;padding:6px 8px;font-weight:700;position:sticky;top:0;cursor:pointer}
+table.t td{border-top:1px solid var(--line);padding:5px 8px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.unitsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.unitsw button{padding:5px 12px;font-size:13px;font-weight:700;background:#fff;color:var(--muted);border:0;cursor:pointer}
+.unitsw button.on{background:var(--ink);color:#fff}
+.chartbox{position:relative;height:280px}.chartbox.tall{height:340px}.chartbox.short{height:200px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.mapwrap svg{display:block;margin:0 auto;width:100%;max-width:720px;height:auto;background:#f8fafc;border-radius:12px}
+.mapwrap .tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;display:none;max-width:260px;z-index:5}
+figure.fig img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+figure.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.private{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:10px;padding:8px 12px;font-size:13px}
+table.t td,table.t th{overflow-wrap:normal}
+.kpi{min-width:0}
+table.t td:first-child{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div id="progbar" class="progbar"></div>
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-5xl mx-auto px-4 py-5">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-700">OSU Ecohydrology Lab · juniper watershed studies · site overview V1 (preliminary)</div>
+        <h1 class="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Drewsey juniper watersheds</h1>
+        <p class="text-slate-600 mt-2 max-w-3xl">Mule, Otis and Coal Mine creeks near Drewsey, Harney County, Oregon. What happens to the water when western juniper is cut in larger watersheds? This page shows the study design and the conditions before cutting; measured results will follow.</p>
+      </div>
+      <div class="unitsw" role="group" aria-label="Units"><button data-units="english">English</button><button data-units="metric">Metric</button></div>
+    </div>
+  </div>
+</header>
+<main class="max-w-5xl mx-auto px-4 py-6">
+<section id="t-all" class="tab space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <div class="kpi"><div class="l" style="color:#0072B2">Mule Creek</div><div class="v"><span data-k="basins.Mule.ha" data-u="ha" data-d="0"></span></div><div class="s">watershed area; BLM juniper cutting from 2024</div></div>
+  <div class="kpi"><div class="l" style="color:#CC79A7">Otis Creek</div><div class="v"><span data-k="basins.Otis.ha" data-u="ha" data-d="0"></span></div><div class="s">watershed area; cutting planned</div></div>
+  <div class="kpi"><div class="l" style="color:#E69F00">Coal Mine Creek</div><div class="v"><span data-k="basins.CoalMine.ha" data-u="ha" data-d="0"></span></div><div class="s">watershed area; comparison basin</div></div>
+</div>
+<div class="grid lg:grid-cols-5 gap-4">
+  <div class="card lg:col-span-3"><h3 class="sub">The three watersheds</h3><div id="map" class="mapwrap relative"></div><p class="note mt-2">Watershed outlines delineated by the lab, simplified for display. Tap a watershed name for details.</p></div>
+  <div class="card lg:col-span-2"><h3 class="sub">About the study</h3><ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+    <li>A paired-watershed study with staggered treatment: Mule Creek was cut first, Otis Creek is to be cut later, and Coal Mine Creek serves as the comparison.</li>
+    <li>It extends the 30-year Camp Creek Paired Watershed Study to larger basins in Harney County.</li>
+    <li>The lab measures weather, groundwater and springs, and since 2026 runs stations that measure evapotranspiration (ET: water evaporated from soil and used by plants) in all three watersheds. Results will be added here as they are checked.</li>
+    <li>This first version shows the conditions before cutting, from public satellite and climate data.</li>
+  </ul></div>
+</div>
+<div class="card"><h3 class="sub">BLM juniper cutting on record</h3><div class="chartbox"><canvas id="c-blm"></canvas></div><p class="note mt-2">Area of BLM Burns District cutting units inside each watershed by fiscal year (area counted once where units overlap). Cutting on private land is not shown.</p></div>
+<div class="card"><h3 class="sub">Satellite tree cover, 1986-<span data-k="record.rap_last" data-raw></span></h3>
+  <div class="chartbox tall"><canvas id="c-tre"></canvas></div>
+  <p class="note mt-2">Rangeland Analysis Platform (RAP) tree cover averaged over the watershed. It counts all trees, so it shows the trend and any cutting, not a juniper inventory.</p></div>
+<div class="grid lg:grid-cols-2 gap-4">
+  <div class="card"><h3 class="sub">Precipitation by water year</h3><div class="chartbox"><canvas id="c-p"></canvas></div><p class="note mt-2">gridMET, October-September totals averaged over the watershed.</p></div>
+  <div class="card"><h3 class="sub">Evapotranspiration by water year</h3><div class="chartbox"><canvas id="c-et"></canvas></div><p class="note mt-2">OpenET ensemble (satellite), record to <span data-k="record.openet_last"></span>. Satellite ET can show that something changed; it does not measure water saved.</p></div>
+</div>
+<div class="card"><h3 class="sub">How large a change the comparison can detect</h3>
+  <p class="text-sm text-slate-700">Before cutting, yearly ET in Mule and Otis creeks tracked Coal Mine Creek closely. The detectable change is the smallest shift in a 5-year average of ET that would stand out from normal year-to-year differences between the watersheds.</p>
+  <div class="scroll mt-2" id="tb-paired"></div></div>
+</section>
+</main>
+<footer class="max-w-5xl mx-auto px-4 pb-10 text-xs text-slate-500 space-y-2">
+  <p><b>Suggested citation:</b> Ochoa, C.G., and OSU Ecohydrology Lab. 2026. Drewsey juniper watersheds (Mule, Otis and Coal Mine creeks): site overview V1, preliminary. OSU Ecohydrology Lab, Oregon State University, Corvallis, OR.</p>
+  <p>Site overview V1, December 2026. Data: RAP v3, gridMET, OpenET, BLM Burns District cutting units; analysis by the OSU Ecohydrology Lab. Contact: OSU Ecohydrology Lab, Dr. Carlos Ochoa (Carlos.Ochoa@oregonstate.edu). Publications: <a class="underline" href="https://ecohydrology.oregonstate.edu/pubs/publications-ecohydrology" target="_blank" rel="noopener">ecohydrology.oregonstate.edu</a>.</p>
+</footer>
+<script>
+var PUB = {"basins":{"Mule":{"name":"Mule Creek","role":"cut from 2024","color":"#0072B2","ha":2258.4,"rap":{"kind":"watershed","TRE_1986_1990":5.48,"TRE_pre":8.77,"pre_years":"2021-2023","TRE_2025":8.72,"TRE_trend_per_decade_1986_2025":1.09,"SHR_pre":13.96,"PFG_pre":24.88,"AFG_pre":6.36,"BGR_pre":16.94},"baseline_window":[2000,2023],"blm_units":10,"blm_footprint_pct":21.9},"Otis":{"name":"Otis Creek","role":"cutting planned","color":"#CC79A7","ha":5395.0,"rap":{"kind":"watershed","TRE_1986_1990":6.35,"TRE_pre":11.98,"pre_years":"2021-2025","TRE_2025":13.39,"TRE_trend_per_decade_1986_2025":1.7,"SHR_pre":14.69,"PFG_pre":25.52,"AFG_pre":8.6,"BGR_pre":13.08},"baseline_window":[2000,2025],"blm_units":29,"blm_footprint_pct":4.4},"CoalMine":{"name":"Coal Mine Creek","role":"comparison basin","color":"#E69F00","ha":1619.3,"rap":{"kind":"watershed","TRE_1986_1990":6.07,"TRE_pre":8.81,"pre_years":"2021-2025","TRE_2025":9.69,"TRE_trend_per_decade_1986_2025":0.61,"SHR_pre":13.95,"PFG_pre":24.24,"AFG_pre":7.86,"BGR_pre":16.96},"baseline_window":[2000,2025],"blm_units":3,"blm_footprint_pct":9.5}},"outline":{"Mule":[[-118.43299,43.83776],[-118.43491,43.83712],[-118.43685,43.83774],[-118.43424,43.84097],[-118.43813,43.84382],[-118.43973,43.84398],[-118.44042,43.84473],[-118.43924,43.8472],[-118.43807,43.84787],[-118.43679,43.84998],[-118.43504,43.85009],[-118.43501,43.85207],[-118.43312,43.85398],[-118.43261,43.85576],[-118.43086,43.85587],[-118.42961,43.85753],[-118.4287,43.85975],[-118.43012,43.86233],[-118.4294,43.8668],[-118.43331,43.8711],[-118.43463,43.87493],[-118.4385,43.87806],[-118.43998,43.8783],[-118.43978,43.87919],[-118.44036,43.87976],[-118.44302,43.88076],[-118.44258,43.88165],[-118.44132,43.88187],[-118.44112,43.88294],[-118.44115,43.88411],[-118.4449,43.88714],[-118.44332,43.88825],[-118.4433,43.89023],[-118.44395,43.89143],[-118.44971,43.89598],[-118.45085,43.89891],[-118.454,43.90174],[-118.45331,43.9027],[-118.45373,43.90533],[-118.45305,43.90935],[-118.45181,43.91092],[-118.44987,43.91184],[-118.44622,43.91223],[-118.44278,43.91164],[-118.44086,43.91067],[-118.43738,43.91062],[-118.43545,43.91144],[-118.4313,43.91191],[-118.43042,43.91034],[-118.42771,43.90843],[-118.42721,43.90517],[-118.42508,43.90373],[-118.42519,43.90229],[-118.42203,43.89965],[-118.41509,43.89757],[-118.4131,43.89586],[-118.41109,43.89614],[-118.40916,43.89526],[-118.40751,43.89573],[-118.4032,43.89339],[-118.4024,43.89093],[-118.40409,43.89001],[-118.40571,43.88674],[-118.40453,43.88588],[-118.40393,43.88397],[-118.40044,43.88239],[-118.39811,43.87878],[-118.39864,43.87835],[-118.39864,43.87673],[-118.39678,43.87494],[-118.39481,43.87144],[-118.39419,43.86989],[-118.39491,43.86856],[-118.39474,43.86748],[-118.39701,43.86559],[-118.39543,43.86345],[-118.39561,43.86265],[-118.3949,43.86226],[-118.39329,43.85733],[-118.39407,43.8552],[-118.39772,43.85472],[-118.39904,43.85378],[-118.39928,43.85226],[-118.40634,43.84786],[-118.40642,43.84678],[-118.40733,43.84628],[-118.40696,43.84293],[-118.41288,43.84209],[-118.41406,43.83809],[-118.4157,43.8377],[-118.41653,43.83665],[-118.42142,43.83613],[-118.42418,43.8375],[-118.43134,43.83824],[-118.43299,43.83776]],"Otis":[[-118.35459,43.88013],[-118.36043,43.88027],[-118.36428,43.88358],[-118.36432,43.88466],[-118.36543,43.88489],[-118.36597,43.8859],[-118.36997,43.88732],[-118.37012,43.8885],[-118.37587,43.89305],[-118.37658,43.89515],[-118.37578,43.89908],[-118.37791,43.90043],[-118.38052,43.90053],[-118.38245,43.90286],[-118.38535,43.90406],[-118.38596,43.90751],[-118.39294,43.91706],[-118.39439,43.92243],[-118.3954,43.92382],[-118.39539,43.92553],[-118.39857,43.92629],[-118.40081,43.92962],[-118.40216,43.9331],[-118.40368,43.93433],[-118.40476,43.93653],[-118.40596,43.93712],[-118.41009,43.93693],[-118.4115,43.93797],[-118.41347,43.93994],[-118.41756,43.94668],[-118.42157,43.95116],[-118.41619,43.95473],[-118.41517,43.95667],[-118.41289,43.95873],[-118.41371,43.9594],[-118.41351,43.96038],[-118.416,43.96201],[-118.41666,43.96321],[-118.41637,43.96689],[-118.41516,43.9681],[-118.41622,43.96895],[-118.41656,43.97095],[-118.41552,43.97315],[-118.41929,43.97601],[-118.41979,43.97918],[-118.42096,43.98021],[-118.41938,43.9797],[-118.41661,43.98157],[-118.41278,43.98277],[-118.41166,43.98443],[-118.40875,43.98647],[-118.40281,43.98759],[-118.39999,43.9854],[-118.4002,43.98262],[-118.39734,43.98088],[-118.39634,43.9794],[-118.39161,43.97768],[-118.38985,43.97617],[-118.39104,43.97541],[-118.38788,43.97276],[-118.38409,43.96856],[-118.37709,43.97196],[-118.37691,43.97114],[-118.37394,43.96922],[-118.37312,43.96541],[-118.3707,43.96279],[-118.37075,43.95901],[-118.36944,43.95824],[-118.36892,43.95372],[-118.36216,43.94921],[-118.35969,43.94902],[-118.35696,43.94729],[-118.35041,43.94495],[-118.34665,43.9421],[-118.34585,43.93954],[-118.34241,43.93886],[-118.33874,43.93493],[-118.33538,43.9348],[-118.33468,43.93423],[-118.33268,43.93108],[-118.33064,43.93019],[-118.32888,43.92724],[-118.32577,43.92711],[-118.3244,43.92552],[-118.32553,43.92386],[-118.32465,43.92238],[-118.32259,43.92005],[-118.31881,43.91746],[-118.31792,43.91608],[-118.31873,43.91368],[-118.31794,43.91266],[-118.3195,43.91182],[-118.31969,43.91093],[-118.31978,43.90661],[-118.31722,43.90443],[-118.31611,43.90421],[-118.31585,43.90285],[-118.31461,43.9028],[-118.31156,43.90033],[-118.31187,43.89953],[-118.3103,43.89587],[-118.31035,43.89353],[-118.31182,43.89233],[-118.3103,43.8911],[-118.30978,43.88973],[-118.31003,43.88821],[-118.31254,43.88633],[-118.31188,43.88198],[-118.3129,43.87851],[-118.31368,43.87818],[-118.31415,43.87685],[-118.31195,43.87487],[-118.31196,43.87316],[-118.31116,43.87223],[-118.31232,43.87012],[-118.3142,43.86992],[-118.31477,43.86905],[-118.32042,43.87],[-118.32063,43.87199],[-118.32328,43.87318],[-118.32533,43.8756],[-118.32797,43.87679],[-118.32856,43.87879],[-118.32974,43.87965],[-118.33452,43.87904],[-118.33866,43.8802],[-118.34073,43.87911],[-118.34499,43.87875],[-118.35459,43.88013]],"CoalMine":[[-118.47064,43.86956],[-118.47893,43.87177],[-118.4792,43.87314],[-118.48319,43.87635],[-118.48504,43.87976],[-118.48352,43.88348],[-118.48231,43.88469],[-118.48331,43.88617],[-118.48297,43.88913],[-118.48361,43.89212],[-118.48014,43.8936],[-118.48176,43.8952],[-118.48215,43.89656],[-118.47947,43.89754],[-118.47535,43.89765],[-118.47301,43.89899],[-118.46907,43.90163],[-118.46936,43.90434],[-118.46842,43.90529],[-118.46259,43.90506],[-118.45961,43.90332],[-118.45698,43.90349],[-118.45419,43.90247],[-118.45379,43.9012],[-118.45086,43.89883],[-118.44994,43.89627],[-118.44321,43.88988],[-118.44334,43.88818],[-118.44478,43.88725],[-118.44139,43.88432],[-118.44145,43.88189],[-118.44326,43.88098],[-118.44013,43.87968],[-118.4401,43.87842],[-118.43731,43.87741],[-118.43387,43.87367],[-118.43353,43.87159],[-118.42942,43.86674],[-118.43014,43.86227],[-118.42871,43.85978],[-118.43049,43.85607],[-118.43275,43.85571],[-118.43328,43.85375],[-118.43516,43.85194],[-118.43505,43.85013],[-118.4368,43.85002],[-118.4374,43.84861],[-118.43939,43.84698],[-118.43945,43.84617],[-118.43949,43.84734],[-118.44213,43.85024],[-118.4461,43.8504],[-118.44798,43.85182],[-118.44926,43.85133],[-118.4493,43.85241],[-118.45091,43.8541],[-118.45301,43.85436],[-118.45381,43.8552],[-118.45709,43.8547],[-118.46035,43.85754],[-118.46159,43.85758],[-118.46029,43.85834],[-118.45887,43.86063],[-118.46135,43.86244],[-118.46291,43.86484],[-118.47064,43.86956]]},"rap":{"Mule":[[1986,5.644,19.088,26.941,3.164],[1987,6.512,16.825,20.933,3.749],[1988,5.803,15.598,19.094,3.187],[1989,4.549,17.949,24.2,5.504],[1990,4.899,17.176,24.68,3.517],[1991,3.661,16.315,26.654,5.081],[1992,4.89,15.412,21.897,3.881],[1993,5.043,15.05,24.137,4.424],[1994,4.318,14.475,29.541,3.404],[1995,4.629,13.357,26.828,8.809],[1996,6.912,13.895,26.646,5.714],[1997,6.651,14.554,23.761,5.257],[1998,5.545,17.884,24.377,5.328],[1999,5.183,15.481,26.051,4.239],[2000,5.591,13.352,26.569,4.604],[2001,5.111,13.944,27.17,5.589],[2002,5.09,14.371,21.462,6.075],[2003,4.088,15.87,23.37,8.508],[2004,5.085,15.865,21.563,5.069],[2005,5.729,12.324,29.138,7.015],[2006,5.408,13.617,28.602,7.004],[2007,7.069,12.239,22.911,7.15],[2008,7.819,13.005,21.304,4.57],[2009,7.482,15.103,21.972,3.482],[2010,5.741,15.53,25.103,4.74],[2011,5.686,16.464,26.856,6.83],[2012,5.772,11.759,22.939,9.871],[2013,8.516,9.526,23.284,6.768],[2014,9.673,9.954,26.119,6.952],[2015,8.068,12.321,22.096,7.198],[2016,7.584,13.071,25.193,7.187],[2017,6.742,13.361,32.123,9.94],[2018,5.917,14.392,25.999,11.752],[2019,7.56,14.799,24.659,7.972],[2020,9.543,12.367,26.766,7.026],[2021,8.327,13.295,23.195,7.211],[2022,8.104,14.667,26.605,5.907],[2023,9.871,13.909,24.842,5.95],[2024,9.878,16.134,26.366,4.92],[2025,8.719,14.843,23.373,6.153]],"Otis":[[1986,6.458,16.207,32.385,4.656],[1987,7.556,14.102,25.129,5.858],[1988,6.821,12.843,25.867,5.086],[1989,4.999,15.325,31.876,7.993],[1990,5.919,15.704,33.045,6.236],[1991,5.134,14.219,35.434,8.804],[1992,5.452,14.106,28.613,6.717],[1993,5.154,14.513,27.464,6.937],[1994,5.063,13.675,34.427,5.317],[1995,5.321,13.003,31.916,12.218],[1996,6.68,16.069,32.219,7.695],[1997,6.773,15.516,28.466,8.031],[1998,6.944,17.768,29.848,8.392],[1999,6.068,16.391,31.464,6.522],[2000,7.09,12.925,28.367,7.553],[2001,7.266,13.199,27.836,7.802],[2002,7.587,13.151,25.637,8.096],[2003,6.84,13.804,26.44,12.7],[2004,7.618,15.782,24.772,7.099],[2005,8.023,12.157,32.826,10.279],[2006,7.215,12.358,34.118,11.043],[2007,8.051,11.695,27.023,10.793],[2008,8.915,12.383,25.132,7.556],[2009,9.005,14.599,25.977,7.226],[2010,7.898,15.542,29.431,8.145],[2011,8.11,13.769,35.358,11.953],[2012,7.872,10.806,27.585,15.418],[2013,10.557,9.079,24.506,10.22],[2014,10.756,10.15,28.324,12.332],[2015,10.404,10.843,25.611,12.979],[2016,9.837,12.715,28.054,13.037],[2017,9.12,10.869,32.683,16.444],[2018,8.685,13.037,26.263,15.677],[2019,9.527,15.791,26.823,9.654],[2020,11.124,12.461,28.738,9.665],[2021,10.533,13.718,24.079,10.538],[2022,9.82,14.746,28.555,9.935],[2023,13.033,14.066,26.653,8.17],[2024,13.12,15.978,25.743,6.708],[2025,13.39,14.964,22.576,7.625]],"CoalMine":[[1986,6.48,18.035,26.902,3.545],[1987,7.397,15.618,20.24,4.548],[1988,5.443,15.409,22.073,3.488],[1989,4.733,17.234,25.024,5.58],[1990,6.29,15.824,23.103,4.204],[1991,4.846,16.283,23.352,5.262],[1992,6.199,15.353,20.145,3.917],[1993,6.217,14.682,22.589,4.5],[1994,5.481,13.321,28.589,3.815],[1995,6.005,13.272,25.08,8.768],[1996,8.673,13.283,24.04,7.369],[1997,7.757,14.3,19.994,6.443],[1998,6.562,16.818,23.523,6.34],[1999,6.665,13.69,25.456,5.234],[2000,6.7,12.005,25.021,4.961],[2001,5.785,12.582,27.214,5.9],[2002,6.069,12.776,20.894,6.779],[2003,4.709,15.224,21.249,10.311],[2004,5.22,14.885,20.605,5.841],[2005,5.113,11.163,30.207,8.778],[2006,4.988,13.137,27.871,9.937],[2007,6.271,12.432,21.222,9.394],[2008,7.654,13.045,20.384,4.884],[2009,7.989,14.365,20.981,4.258],[2010,5.31,14.89,24.244,6.322],[2011,5.1,15.626,25.672,9.99],[2012,5.195,10.872,20.948,13.348],[2013,7.839,8.751,22.657,8.544],[2014,9.003,9.572,25.515,9.251],[2015,7.764,11.798,21.286,9.241],[2016,6.737,12.698,25.456,9.177],[2017,6.284,12.472,31.869,14.418],[2018,5.228,13.533,24.462,16.256],[2019,7.236,13.802,24.451,9.535],[2020,8.736,11.468,25.665,9.227],[2021,7.976,12.334,21.769,9.681],[2022,7.95,13.725,24.826,8.606],[2023,9.558,13.573,23.488,7.491],[2024,8.899,16.435,27.459,6.253],[2025,9.686,13.697,23.651,7.291]]},"climate":{"Mule":[[1981,356.585],[1982,548.617],[1983,523.052],[1984,505.367],[1985,342.089],[1986,386.976],[1987,275.95],[1988,261.085],[1989,438.309],[1990,252.057],[1991,318.431],[1992,308.622],[1993,489.131],[1994,251.537],[1995,457.314],[1996,424.651],[1997,451.92],[1998,469.707],[1999,346.97],[2000,338.229],[2001,291.573],[2002,267.728],[2003,345.497],[2004,356.956],[2005,378.075],[2006,474.471],[2007,263.22],[2008,339.699],[2009,334.045],[2010,345.822],[2011,447.354],[2012,284.261],[2013,329.405],[2014,283.987],[2015,362.922],[2016,351.962],[2017,443.659],[2018,286.204],[2019,480.703],[2020,328.109],[2021,293.55],[2022,312.488],[2023,470.439],[2024,399.876],[2025,418.169],[2026,313.757]],"Otis":[[1981,404.799],[1982,613.278],[1983,574.708],[1984,563.936],[1985,387.044],[1986,442.603],[1987,314.64],[1988,299.839],[1989,494.41],[1990,300.281],[1991,362.658],[1992,340.172],[1993,539.164],[1994,280.068],[1995,506.112],[1996,480.074],[1997,522.379],[1998,508.704],[1999,403.361],[2000,380.695],[2001,319.4],[2002,315.111],[2003,389.628],[2004,409.379],[2005,399.8],[2006,522.107],[2007,302.382],[2008,377.792],[2009,358.12],[2010,365.527],[2011,502.176],[2012,336.192],[2013,372.093],[2014,327.948],[2015,394.114],[2016,387.462],[2017,489.558],[2018,329.187],[2019,505.245],[2020,366.075],[2021,324.604],[2022,350.502],[2023,495.907],[2024,431.021],[2025,444.655],[2026,332.474]],"CoalMine":[[1981,362.003],[1982,553.066],[1983,528.313],[1984,511.295],[1985,347.855],[1986,393.4],[1987,281.348],[1988,265.349],[1989,443.126],[1990,254.748],[1991,324.037],[1992,311.069],[1993,494.484],[1994,254.019],[1995,460.823],[1996,428.167],[1997,457.401],[1998,471.972],[1999,352.594],[2000,340.672],[2001,292.053],[2002,272.774],[2003,350.499],[2004,361.07],[2005,379.406],[2006,475.969],[2007,267.46],[2008,338.608],[2009,336.779],[2010,337.423],[2011,448.398],[2012,289.75],[2013,331.43],[2014,291.662],[2015,358.155],[2016,352.179],[2017,445.094],[2018,292.089],[2019,473.901],[2020,332.804],[2021,299.656],[2022,324.183],[2023,476.618],[2024,405.246],[2025,416.971],[2026,309.61]]},"openet":{"Mule":[[2000,373.25],[2001,336.94],[2002,330.96],[2003,381.79],[2004,342.58],[2005,358.58],[2006,350.18],[2007,337.57],[2008,338.88],[2009,342.18],[2010,354.87],[2011,367.83],[2012,345.75],[2013,323.8],[2014,375.82],[2015,395.56],[2016,349.48],[2017,337.3],[2018,409.3],[2019,403.02],[2020,407.56],[2021,371.05],[2022,382.09],[2023,407.15],[2024,426.36]],"Otis":[[2000,380.01],[2001,328.94],[2002,328.75],[2003,372.71],[2004,345.67],[2005,353.07],[2006,341.14],[2007,320.2],[2008,357.94],[2009,368.74],[2010,350.01],[2011,364.15],[2012,336.71],[2013,334.94],[2014,380.74],[2015,410.06],[2016,349.0],[2017,322.37],[2018,389.29],[2019,385.09],[2020,393.91],[2021,389.11],[2022,396.84],[2023,442.37],[2024,439.16]],"CoalMine":[[2000,330.96],[2001,333.36],[2002,300.49],[2003,335.76],[2004,287.42],[2005,347.72],[2006,290.05],[2007,305.98],[2008,296.17],[2009,300.32],[2010,300.13],[2011,312.96],[2012,316.9],[2013,282.26],[2014,325.17],[2015,339.64],[2016,290.32],[2017,302.97],[2018,355.98],[2019,349.4],[2020,329.19],[2021,308.38],[2022,328.69],[2023,373.18],[2024,403.12]]},"record":{"rap_last":2025,"openet_last":"2024-12"},"notes":["Satellite ET detects change; it does not measure water saved (rule S16)."],"blm_by_year":[{"basin":"Mule","fy":2002,"units":2,"new_ground_ha":72.2,"types":"Cutting"},{"basin":"Mule","fy":2024,"units":6,"new_ground_ha":381.9,"types":"Cutting; PreComm Thin"},{"basin":"Mule","fy":2026,"units":2,"new_ground_ha":39.7,"types":"PreComm Thin"},{"basin":"Otis","fy":2002,"units":3,"new_ground_ha":75.4,"types":"Cutting"},{"basin":"Otis","fy":2012,"units":1,"new_ground_ha":11.0,"types":"PreComm Thin"},{"basin":"Otis","fy":2014,"units":6,"new_ground_ha":39.5,"types":"Cutting; PreComm Thin"},{"basin":"Otis","fy":2016,"units":6,"new_ground_ha":80.6,"types":"Cutting; PreComm Thin"},{"basin":"Otis","fy":2023,"units":10,"new_ground_ha":0.0,"types":"Lop and Leave; Lop and Scatter"},{"basin":"Otis","fy":2025,"units":3,"new_ground_ha":33.5,"types":"Cutting; PreComm Thin"},{"basin":"CoalMine","fy":2004,"units":1,"new_ground_ha":87.3,"types":"Cutting"},{"basin":"CoalMine","fy":2024,"units":2,"new_ground_ha":66.9,"types":"Cutting; PreComm Thin"}],"paired":[{"treated":"Mule (all)","control":"CoalMine (all)","years":"WY2000-WY2023","n":24.0,"r":0.788,"slope":0.848,"intercept":93.3,"resid_sd_mm":16.5,"diff_mean":44.9,"diff_sd":16.5,"treated_mean":362.8,"MDC_3yr_mm":29.6,"MDC_3yr_pct":8.2,"MDC_5yr_mm":23.7,"MDC_5yr_pct":6.5},{"treated":"Mule (unflagged)","control":"CoalMine (unflagged)","years":"WY2000-WY2023","n":24.0,"r":0.799,"slope":0.87,"intercept":89.9,"resid_sd_mm":16.0,"diff_mean":49.6,"diff_sd":16.0,"treated_mean":361.3,"MDC_3yr_mm":28.8,"MDC_3yr_pct":8.0,"MDC_5yr_mm":23.1,"MDC_5yr_pct":6.4},{"treated":"Otis (all)","control":"CoalMine (all)","years":"WY2000-WY2024","n":25.0,"r":0.767,"slope":0.851,"intercept":94.3,"resid_sd_mm":21.3,"diff_mean":46.5,"diff_sd":21.3,"treated_mean":367.7,"MDC_3yr_mm":38.0,"MDC_3yr_pct":10.3,"MDC_5yr_mm":30.5,"MDC_5yr_pct":8.3},{"treated":"Otis (unflagged)","control":"CoalMine (unflagged)","years":"WY2000-WY2024","n":25.0,"r":0.8,"slope":0.958,"intercept":52.3,"resid_sd_mm":21.2,"diff_mean":39.0,"diff_sd":20.8,"treated_mean":354.1,"MDC_3yr_mm":38.0,"MDC_3yr_pct":10.7,"MDC_5yr_mm":30.4,"MDC_5yr_pct":8.6},{"treated":"Mule (all)","control":"Otis (all)","years":"WY2000-WY2023","n":24.0,"r":0.861,"slope":0.761,"intercept":85.2,"resid_sd_mm":13.6,"diff_mean":-2.1,"diff_sd":15.0,"treated_mean":362.8,"MDC_3yr_mm":24.4,"MDC_3yr_pct":6.7,"MDC_5yr_mm":19.6,"MDC_5yr_pct":5.4}],"prog":{"sites":[{"id":"camp","name":"Camp Creek (CCPWS) producer guide","url":"https://ecohydrology-327.github.io/ccpws-producer/"},{"id":"clover","name":"Clover Creek","url":"https://ecohydrology-327.github.io/ccpws-producer/clover/"},{"id":"drewsey","name":"Drewsey","url":"https://ecohydrology-327.github.io/ccpws-producer/drewsey/"}]},"here":"drewsey","label_anchor":{"CoalMine":["middle",20]}};
+/* Shared code for the site dashboards (dashboard/shared, NEXT-SITE a): program bar, tabs, Metric/English units,
+   number formatting, sortable tables, a tile-free SVG point map and a small Chart.js wrapper. A fix here reaches every site page. */
+var SITE = { units: 'english', charts: {}, renderers: {} };   // English first (lab change, 169th chat; as on the producer page)
+try { var _u = localStorage.getItem('ccpws_site_units2'); if (_u === 'english' || _u === 'metric') SITE.units = _u; } catch (e) {}
+
+// unit table: metric unit -> [English unit, factor, English decimals offset]
+SITE.U = {
+  m: ['ft', 3.28084], km: ['mi', 0.621371], mm: ['in', 1 / 25.4], ha: ['ac', 2.47105], km2: ['mi²', 0.386102],
+  L_s: ['gpm', 15.8503], Lps_cfs: ['cfs', 1 / 28.3168], C: ['°F', null], per100km2: ['per 100 mi²', 2.58999], cm: ['in', 1 / 2.54], m3: ['ac-ft', 1 / 1233.48], kg_ha: ['lb/ac', 0.892179]
+};
+SITE.LABEL = { m: 'm', km: 'km', mm: 'mm', ha: 'ha', km2: 'km²', L_s: 'L/s', Lps_cfs: 'L/s', C: '°C', per100km2: 'per 100 km²', cm: 'cm', m3: 'm³', kg_ha: 'kg/ha' };
+SITE.conv = function (v, u) {
+  if (v === null || v === undefined || isNaN(v)) return null;
+  if (SITE.units === 'metric' || !SITE.U[u]) return v;
+  if (u === 'C') return v * 9 / 5 + 32;
+  return v * SITE.U[u][1];
+};
+SITE.ul = function (u) { return (SITE.units === 'metric' || !SITE.U[u]) ? (SITE.LABEL[u] || u) : SITE.U[u][0]; };
+SITE.fmt = function (v, d) {
+  if (v === null || v === undefined || isNaN(v)) return '–';
+  return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+};
+// <span data-v="1479.3" data-u="ha" data-d="0"></span> -> converted value; data-show-unit="0" hides the unit
+SITE.applyUnits = function (root) {
+  (root || document).querySelectorAll('[data-v]').forEach(function (el) {
+    var u = el.getAttribute('data-u'), d = +(el.getAttribute('data-d') || 0), de = el.getAttribute('data-de');
+    if (SITE.units === 'english' && de !== null) d = +de;
+    var vals = el.getAttribute('data-v').split('|').map(function (x) { return SITE.fmt(SITE.conv(+x, u), d); });
+    var txt = vals.join(el.getAttribute('data-sep') || '–');
+    if (u && el.getAttribute('data-show-unit') !== '0') txt += ' ' + SITE.ul(u);
+    el.textContent = txt;
+  });
+  document.querySelectorAll('[data-ul]').forEach(function (el) { el.textContent = SITE.ul(el.getAttribute('data-ul')); });
+};
+// <span data-k="flume.WY2025_mm" data-u="mm" data-d="0"></span>: value read from the page's data object (no typed numbers)
+SITE.bind = function (obj) {
+  document.querySelectorAll('[data-k]').forEach(function (el) {
+    var v = el.getAttribute('data-k').split('.').reduce(function (o, k) { return (o === undefined || o === null) ? undefined : o[k]; }, obj);
+    if (v === undefined || v === null) { el.textContent = '?'; el.style.color = '#b91c1c'; el.title = 'missing in data: ' + el.getAttribute('data-k'); return; }
+    if (el.hasAttribute('data-raw')) { el.textContent = String(v); return; }   // years, dates: print as stored (247th chat)
+    if (Array.isArray(v)) v = v.join('|');
+    if (typeof v === 'string' && isNaN(+v.split('|')[0])) { el.textContent = v; return; }
+    el.setAttribute('data-v', v);
+  });
+};
+SITE.setUnits = function (u) {
+  SITE.units = u; try { localStorage.setItem('ccpws_site_units2', u); } catch (e) {}
+  document.querySelectorAll('.unitsw button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-units') === u); });
+  SITE.applyUnits(); SITE.rerender();
+};
+SITE.rerender = function () { Object.keys(SITE.renderers).forEach(function (k) { if (SITE.renderers[k].done) SITE.renderers[k].fn(); }); };
+SITE.onTab = function (id, fn) {   // a second renderer for the same tab is chained after the first (169th chat)
+  var prev = SITE.renderers[id]; SITE.renderers[id] = { fn: prev ? function () { prev.fn(); fn(); } : fn, done: false };
+};
+SITE.showTab = function (id) {
+  document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('active', t.id === id); });
+  document.querySelectorAll('.tabbtn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === id); });
+  var r = SITE.renderers[id]; if (r) { r.fn(); r.done = true; }
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+};
+SITE.chart = function (id, cfg) {
+  if (SITE.charts[id]) SITE.charts[id].destroy();
+  var el = document.getElementById(id); if (!el || typeof Chart === 'undefined') return null;
+  cfg.options = cfg.options || {}; cfg.options.responsive = true; cfg.options.maintainAspectRatio = false;
+  cfg.options.animation = false;
+  SITE.charts[id] = new Chart(el.getContext('2d'), cfg); return SITE.charts[id];
+};
+SITE.progbar = function (prog, here) {
+  var el = document.getElementById('progbar'); if (!el) return;
+  var h = '<span style="font-weight:800;color:#fff">OSU Ecohydrology Lab · juniper program</span>';
+  prog.sites.forEach(function (s) {
+    if (s.id === here) h += '<span class="here">● ' + s.name + '</span>';
+    else if (s.url) h += '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.name + ' ↗</a>';
+    else h += '<span class="off" title="' + (s.status || '') + '">' + s.name + ' (' + (s.status || 'no page yet').split(' (')[0] + ')</span>';
+  });
+  el.innerHTML = h;
+};
+// sortable table: cols = [{k, label, num, u, d, f(row)}]
+SITE.table = function (elId, rows, cols) {
+  var el = document.getElementById(elId); if (!el) return; el.style.overflowX = 'auto';
+  var st = el._sort || { k: null, dir: 1 };
+  var r = rows.slice();
+  if (st.k) r.sort(function (a, b) { var x = a[st.k], y = b[st.k]; if (x === null || x === undefined || x === '') return 1; if (y === null || y === undefined || y === '') return -1; return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+  var h = '<table class="t"><thead><tr>' + cols.map(function (c) {
+    var lab = c.label + (c.u ? ' (' + SITE.ul(c.u) + ')' : '');
+    return '<th class="' + (c.num ? 'n' : '') + '" data-k="' + c.k + '">' + lab + (st.k === c.k ? (st.dir > 0 ? ' ▲' : ' ▼') : '') + '</th>';
+  }).join('') + '</tr></thead><tbody>';
+  r.forEach(function (row) {
+    h += '<tr>' + cols.map(function (c) {
+      var v = c.f ? c.f(row) : row[c.k];
+      if (c.num && !c.f) v = SITE.fmt(c.u ? SITE.conv(v, c.u) : v, (SITE.units === 'english' && c.de !== undefined) ? c.de : (c.d || 0));
+      return '<td class="' + (c.num ? 'n' : '') + '">' + (v === null || v === undefined ? '' : v) + '</td>';
+    }).join('') + '</tr>';
+  });
+  el.innerHTML = h + '</tbody></table>';
+  el.querySelectorAll('th').forEach(function (th) {
+    th.onclick = function () { var k = th.getAttribute('data-k'); el._sort = { k: k, dir: (st.k === k ? -st.dir : 1) }; SITE.table(elId, rows, cols); };
+  });
+};
+// tile-free point map: outline = [[[lon,lat],...],...], layers = [{pts:[{lon,lat,label,html}], color, r, shape}]
+SITE.map = function (elId, outline, layers, opts) {
+  var el = document.getElementById(elId); if (!el) return; opts = opts || {};
+  var all = []; outline.forEach(function (p) { all = all.concat(p); }); layers.forEach(function (L) { L.pts.forEach(function (p) { all.push([p.lon, p.lat]); }); });
+  var x0 = Math.min.apply(null, all.map(function (a) { return a[0]; })), x1 = Math.max.apply(null, all.map(function (a) { return a[0]; }));
+  var y0 = Math.min.apply(null, all.map(function (a) { return a[1]; })), y1 = Math.max.apply(null, all.map(function (a) { return a[1]; }));
+  var k = Math.cos((y0 + y1) / 2 * Math.PI / 180), pad = 24, MW = opts.maxW || 640, MH = opts.maxH || 560;
+  var sx = Math.min((MW - 2 * pad) / ((x1 - x0) * k), (MH - 2 * pad) / (y1 - y0));
+  var W = Math.round((x1 - x0) * k * sx + 2 * pad + 150), H = Math.round((y1 - y0) * sx + 2 * pad);   // +150 px right margin for labels
+  var P = function (lon, lat) { return [pad + (lon - x0) * k * sx, H - pad - (lat - y0) * sx]; };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+  outline.forEach(function (poly) { s += '<path d="M' + poly.map(function (c) { var q = P(c[0], c[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join('L') + 'Z" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>'; });
+  // scale bar 1 km
+  var kmdeg = 1 / (111.32 * k), q0 = P(x0 + (x1 - x0) * 0.04, y0 + (y1 - y0) * 0.02), len = kmdeg * k * sx;
+  s += '<line x1="' + q0[0] + '" y1="' + (H - 10) + '" x2="' + (q0[0] + len) + '" y2="' + (H - 10) + '" stroke="#334155" stroke-width="3"/><text x="' + (q0[0] + len + 6) + '" y="' + (H - 6) + '" font-size="11" fill="#334155">1 km (0.62 mi)</text>';
+  s += '<text x="' + (W - 18) + '" y="22" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">N</text><path d="M' + (W - 18) + ',26 l-5,12 l5,-3 l5,3z" fill="#334155"/>';
+  var id = 0, tips = [];
+  layers.forEach(function (L) {
+    L.pts.forEach(function (p) {
+      var q = P(p.lon, p.lat), r = L.r || 5; tips.push(p.html || p.label || '');
+      if (L.shape === 'square') s += '<rect data-i="' + id + '" x="' + (q[0] - r) + '" y="' + (q[1] - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="' + L.color + '" stroke="#fff" stroke-width="1.2"/>';
+      else if (L.shape === 'tri') s += '<path data-i="' + id + '" d="M' + q[0] + ',' + (q[1] - r - 1) + ' l' + (r + 1) + ',' + (2 * r) + ' l-' + (2 * r + 2) + ',0z" fill="' + L.color + '" stroke="#fff" stroke-width="1.2"/>';
+      else s += '<circle data-i="' + id + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" fill="' + L.color + '" stroke="' + (L.stroke || '#fff') + '" stroke-width="1.2" fill-opacity="' + (L.op || 0.95) + '"/>';
+      if (L.labels) {   // optional p.anchor ('start'|'middle'|'end'), p.dx, p.dy (Drewsey V2, 247th chat); default = right of the point
+        var an = p.anchor || 'start', lx = q[0] + (p.dx !== undefined ? p.dx : (an === 'end' ? -(r + 3) : an === 'middle' ? 0 : r + 3)), ly = q[1] + (p.dy !== undefined ? p.dy : 4);
+        s += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + an + '" font-size="' + (L.fs || 11) + '" font-weight="700" fill="' + (L.tc || '#0f172a') + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + p.label + '</text>';
+      }
+      id++;
+    });
+  });
+  el.innerHTML = s + '</svg><div class="tip"></div>';
+  var tip = el.querySelector('.tip');
+  el.querySelectorAll('[data-i]').forEach(function (n) {
+    n.style.cursor = 'pointer';
+    n.addEventListener('mouseenter', function () { tip.innerHTML = tips[+n.getAttribute('data-i')]; tip.style.display = 'block'; });
+    n.addEventListener('mousemove', function (e) { var b = el.getBoundingClientRect(); tip.style.left = (e.clientX - b.left + 12) + 'px'; tip.style.top = (e.clientY - b.top + 12) + 'px'; });
+    n.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    n.addEventListener('click', function (e) { var b = el.getBoundingClientRect(); tip.innerHTML = tips[+n.getAttribute('data-i')]; tip.style.display = 'block'; tip.style.left = (e.clientX - b.left + 12) + 'px'; tip.style.top = (e.clientY - b.top + 12) + 'px'; });
+  });
+};
+SITE.dates = function (start, n) { var d0 = new Date(start + 'T00:00:00Z'), out = []; for (var i = 0; i < n; i++) { out.push(new Date(d0.getTime() + i * 864e5).toISOString().slice(0, 10)); } return out; };
+SITE.init = function (prog, here, firstTab, data) {
+  SITE.progbar(prog, here); if (data) SITE.bind(data);
+  document.querySelectorAll('.tabbtn').forEach(function (b) { b.onclick = function () { SITE.showTab(b.getAttribute('data-tab')); }; });
+  document.querySelectorAll('.unitsw button').forEach(function (b) { b.onclick = function () { SITE.setUnits(b.getAttribute('data-units')); }; b.classList.toggle('on', b.getAttribute('data-units') === SITE.units); });
+  if (typeof Chart !== 'undefined') { Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif'; Chart.defaults.color = '#334155'; }
+  SITE.applyUnits();
+  var h = (location.hash || '').slice(1); SITE.showTab(document.getElementById(h) && document.getElementById(h).classList.contains('tab') ? h : firstTab);
+};
+
+/* Public site overview (SITE-PUB c, 247th chat): one scrolling page, satellite baselines only. Data = PUB (scripts/171). */
+(function () {
+  var D = PUB, B = Object.keys(D.basins), C = function (b) { return D.basins[b].color; }, N = function (b) { return D.basins[b].name; };
+  var ax = function (t) { return { title: { display: true, text: t }, grid: { color: '#eef2f7' } }; };
+  var yr = { type: 'linear', ticks: { callback: function (v) { return String(v); } } };
+  var yb = function (k) { var a = []; B.forEach(function (b) { D[k][b].forEach(function (r) { a.push(r[0]); }); }); return { min: Math.min.apply(null, a), max: Math.max.apply(null, a) }; };
+  var ds = function (b, pts) { return { label: N(b), data: pts, borderColor: C(b), backgroundColor: C(b), pointRadius: 2, borderWidth: 2 }; };
+  var tt = function (pre) { return { tooltip: { callbacks: { title: function (i) { return pre + i[0].raw.x; } } }, legend: { display: B.length > 1 } }; };
+  SITE.onTab('t-all', function () {
+    var layers = B.map(function (b) {
+      var o = D.outline[b], A = 0, cx = 0, cy = 0;
+      for (var i = 0, j = o.length - 1; i < o.length; j = i++) { var f = o[j][0] * o[i][1] - o[i][0] * o[j][1]; A += f; cx += (o[j][0] + o[i][0]) * f; cy += (o[j][1] + o[i][1]) * f; }
+      return { pts: [{ lon: cx / (3 * A), lat: cy / (3 * A), label: N(b), anchor: ((D.label_anchor || {})[b] || ['start'])[0], dy: ((D.label_anchor || {})[b] || [])[1], html: '<b>' + N(b) + '</b> (' + D.basins[b].role + ')<br>' + SITE.fmt(SITE.conv(D.basins[b].ha, 'ha'), 0) + ' ' + SITE.ul('ha') }], color: C(b), tc: C(b), fs: 13, r: 6, labels: true };
+    });
+    SITE.map('map', B.map(function (b) { return D.outline[b]; }), layers, { maxW: 600, maxH: 460 });
+    SITE.chart('c-tre', { type: 'line', data: { datasets: B.map(function (b) { return ds(b, D.rap[b].map(function (r) { return { x: r[0], y: r[1] }; })); }) },
+      options: { scales: { x: Object.assign({}, yr, yb('rap'), { title: { display: true, text: 'Year' } }), y: ax('Tree cover (%)') }, plugins: tt('') } });
+    var wy = function (k) { return B.map(function (b) { return ds(b, D[k][b].map(function (r) { return { x: r[0], y: SITE.conv(r[1], 'mm') }; })); }); };
+    var o2 = function (t, k) { return { scales: { x: Object.assign({}, yr, yb(k), { title: { display: true, text: 'Water year' } }), y: ax(t + ' (' + SITE.ul('mm') + ')') }, plugins: tt('WY') }; };
+    SITE.chart('c-p', { type: 'line', data: { datasets: wy('climate') }, options: o2('Precipitation', 'climate') });
+    SITE.chart('c-et', { type: 'line', data: { datasets: wy('openet') }, options: o2('Evapotranspiration', 'openet') });
+    if (D.blm_by_year && document.getElementById('c-blm')) {
+      var ys = []; D.blm_by_year.forEach(function (r) { if (ys.indexOf(r.fy) < 0) ys.push(r.fy); }); ys.sort();
+      SITE.chart('c-blm', { type: 'bar', data: { labels: ys.map(String), datasets: B.map(function (b) { return { label: N(b), backgroundColor: C(b), data: ys.map(function (y) { var r = D.blm_by_year.filter(function (q) { return q.basin === b && q.fy === y; })[0]; return r ? SITE.conv(r.new_ground_ha, 'ha') : 0; }) }; }) },
+        options: { scales: { x: { title: { display: true, text: 'BLM fiscal year' } }, y: ax('Area newly treated (' + SITE.ul('ha') + ')') } } });
+    }
+    if (D.paired && document.getElementById('tb-paired')) {
+      var nm = function (s) { return s.replace('CoalMine', 'Coal Mine').replace('Mule', 'Mule Creek').replace('Otis', 'Otis Creek').replace('(all)', '').replace('(unflagged)', '(without earlier tree-cover drops)'); };
+      SITE.table('tb-paired', D.paired.map(function (r) { return { pair: nm(r.treated) + ' vs ' + nm(r.control), years: r.years, r: r.r, m5: r.MDC_5yr_mm, p5: r.MDC_5yr_pct }; }), [
+        { k: 'pair', label: 'Pair' }, { k: 'years', label: 'Years before cutting' }, { k: 'r', label: 'Correlation r', num: true, d: 2 },
+        { k: 'm5', label: 'Detectable change, 5-yr mean', num: true, u: 'mm', d: 0, de: 1 }, { k: 'p5', label: '% of ET', num: true, d: 1 }]);
+    }
+  });
+  SITE.init(D.prog, D.here, 't-all', D);
+})();
+</script>
+</body>
+</html>

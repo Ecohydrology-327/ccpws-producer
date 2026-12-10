@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clover Creek juniper watershed - OSU Ecohydrology Lab</title>
+<meta name="description" content="Preliminary public overview of the Clover Creek juniper watershed study (Hampton Buttes area, central Oregon) by the OSU Ecohydrology Lab: study design, instruments, satellite tree cover, precipitation and evapotranspiration before cutting.">
+<meta name="claude:search" content="Preliminary public overview of the Clover Creek juniper watershed study (Hampton Buttes area, central Oregon) by the OSU Ecohydrology Lab: study design, instruments, satellite tree cover, precipitation and evapotranspiration before cutting.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/* Shared style for the site dashboards (dashboard/shared, NEXT-SITE a). Read by every site manifest as data block SITECSS. */
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--accent:#0d9488;--accent-d:#0f766e}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);margin:0}
+.font-display{font-family:"Outfit",sans-serif}
+.progbar{background:#0f172a;color:#cbd5e1;font-size:12px;padding:6px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.progbar a{color:#5eead4;text-decoration:none}.progbar a:hover{text-decoration:underline}
+.progbar .here{color:#fff;font-weight:700}.progbar .off{color:#64748b}
+.tabbtn{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);background:transparent;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.tabbtn:hover{background:#f1f5f9}.tabbtn.active{background:var(--accent);color:#fff}
+.tab{display:none}.tab.active{display:block}
+.card{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-family:"Outfit",sans-serif;font-size:28px;font-weight:800;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+h2.sec{font-family:"Outfit",sans-serif;font-weight:800;font-size:22px;margin:0 0 6px}
+h3.sub{font-weight:800;font-size:16px;margin:0 0 8px}
+.note{font-size:12px;color:var(--muted)}
+.src{font-size:11px;color:#64748b;border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th{background:#f1f5f9;text-align:left;padding:6px 8px;font-weight:700;position:sticky;top:0;cursor:pointer}
+table.t td{border-top:1px solid var(--line);padding:5px 8px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.unitsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.unitsw button{padding:5px 12px;font-size:13px;font-weight:700;background:#fff;color:var(--muted);border:0;cursor:pointer}
+.unitsw button.on{background:var(--ink);color:#fff}
+.chartbox{position:relative;height:280px}.chartbox.tall{height:340px}.chartbox.short{height:200px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.mapwrap svg{display:block;margin:0 auto;width:100%;max-width:720px;height:auto;background:#f8fafc;border-radius:12px}
+.mapwrap .tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;display:none;max-width:260px;z-index:5}
+figure.fig img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+figure.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.private{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:10px;padding:8px 12px;font-size:13px}
+table.t td,table.t th{overflow-wrap:normal}
+.kpi{min-width:0}
+table.t td:first-child{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div id="progbar" class="progbar"></div>
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-5xl mx-auto px-4 py-5">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-700">OSU Ecohydrology Lab · juniper watershed studies · site overview V1 (preliminary)</div>
+        <h1 class="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Clover Creek juniper watershed</h1>
+        <p class="text-slate-600 mt-2 max-w-3xl">Clover Creek, Hampton Buttes area, central Oregon. What happens to springs, groundwater and streamflow when western juniper is cut? This page shows the study and the conditions before cutting; measured results will follow.</p>
+      </div>
+      <div class="unitsw" role="group" aria-label="Units"><button data-units="english">English</button><button data-units="metric">Metric</button></div>
+    </div>
+  </div>
+</header>
+<main class="max-w-5xl mx-auto px-4 py-6">
+<section id="t-all" class="tab space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <div class="kpi"><div class="l">Watershed</div><div class="v"><span data-k="basins.CloverCreek.ha" data-u="ha" data-d="0"></span></div><div class="s">Hampton Buttes area, central Oregon</div></div>
+  <div class="kpi"><div class="l">Measured since</div><div class="v"><span data-k="station.record_first"></span></div><div class="s">lab instruments on site</div></div>
+  <div class="kpi"><div class="l">Tree cover before cutting</div><div class="v"><span data-k="basins.CloverCreek.rap.TRE_pre" data-d="1" data-show-unit="0"></span> %</div><div class="s">satellite, mean <span data-k="basins.CloverCreek.rap.pre_years"></span></div></div>
+</div>
+<div class="grid lg:grid-cols-5 gap-4">
+  <div class="card lg:col-span-3"><h3 class="sub">The watershed</h3><div id="map" class="mapwrap relative"></div><p class="note mt-2">Watershed outline delineated by the lab, simplified for display.</p></div>
+  <div class="card lg:col-span-2"><h3 class="sub">About the study</h3><ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+    <li>Juniper cutting began in the upper watershed in March 2026. Measurements started before cutting so the same watershed can be compared before and after.</li>
+    <li>On site: <span data-k="station.instruments"></span>.</li>
+    <li>The lab has mapped <span data-k="station.springs_mapped"></span> spring locations in the watershed. Spring, groundwater and streamflow results will be added here as they are checked and published.</li>
+    <li>This first version shows the conditions before cutting, from public satellite and climate data.</li>
+  </ul></div>
+</div>
+<div class="card"><h3 class="sub">Satellite tree cover, 1986-<span data-k="record.rap_last" data-raw></span></h3>
+  <div class="chartbox tall"><canvas id="c-tre"></canvas></div>
+  <p class="note mt-2">Rangeland Analysis Platform (RAP) tree cover averaged over the watershed. It counts all trees, so it shows the trend and any cutting, not a juniper inventory.</p></div>
+<div class="grid lg:grid-cols-2 gap-4">
+  <div class="card"><h3 class="sub">Precipitation by water year</h3><div class="chartbox"><canvas id="c-p"></canvas></div><p class="note mt-2">gridMET, October-September totals averaged over the watershed.</p></div>
+  <div class="card"><h3 class="sub">Evapotranspiration by water year</h3><div class="chartbox"><canvas id="c-et"></canvas></div><p class="note mt-2">OpenET ensemble (satellite), record to <span data-k="record.openet_last"></span>. Satellite ET can show that something changed; it does not measure water saved.</p></div>
+</div>
+</section>
+</main>
+<footer class="max-w-5xl mx-auto px-4 pb-10 text-xs text-slate-500 space-y-2">
+  <p><b>Suggested citation:</b> Ochoa, C.G., and OSU Ecohydrology Lab. 2026. Clover Creek juniper watershed: site overview V1, preliminary. OSU Ecohydrology Lab, Oregon State University, Corvallis, OR.</p>
+  <p>Site overview V1, December 2026. Data: RAP v3, gridMET, OpenET; analysis by the OSU Ecohydrology Lab. Contact: OSU Ecohydrology Lab, Dr. Carlos Ochoa (Carlos.Ochoa@oregonstate.edu). Publications: <a class="underline" href="https://ecohydrology.oregonstate.edu/pubs/publications-ecohydrology" target="_blank" rel="noopener">ecohydrology.oregonstate.edu</a>.</p>
+</footer>
+<script>
+var PUB = {"basins":{"CloverCreek":{"name":"Clover Creek","role":"juniper cutting began March 2026 (upper watershed)","color":"#0f766e","ha":1479.2,"rap":{"kind":"watershed","TRE_1986_1990":12.45,"TRE_pre":19.39,"pre_years":"2021-2025","TRE_2025":21.58,"TRE_trend_per_decade_1986_2025":2.37,"SHR_pre":11.94,"PFG_pre":22.33,"AFG_pre":3.93,"BGR_pre":14.81},"baseline_window":[2000,2025]}},"outline":{"CloverCreek":[[-120.25652,43.78689],[-120.26171,43.78756],[-120.26311,43.78687],[-120.2677,43.78707],[-120.27205,43.78961],[-120.27876,43.78968],[-120.28105,43.79135],[-120.28251,43.79472],[-120.28043,43.79665],[-120.27945,43.79906],[-120.27976,43.80059],[-120.2778,43.80262],[-120.27797,43.80442],[-120.27537,43.80697],[-120.27566,43.8086],[-120.2744,43.80911],[-120.27343,43.81125],[-120.27228,43.81203],[-120.272,43.81536],[-120.26971,43.81647],[-120.26626,43.82125],[-120.26324,43.82199],[-120.26208,43.82295],[-120.26167,43.82384],[-120.26222,43.8253],[-120.25926,43.82747],[-120.25891,43.82972],[-120.25799,43.83078],[-120.25829,43.83501],[-120.25678,43.83822],[-120.25523,43.83944],[-120.25447,43.84249],[-120.25271,43.8455],[-120.25245,43.84856],[-120.2476,43.84853],[-120.24444,43.84945],[-120.24,43.84862],[-120.23905,43.84779],[-120.23795,43.84722],[-120.23847,43.84687],[-120.23812,43.84362],[-120.24016,43.84259],[-120.23887,43.84085],[-120.23939,43.84032],[-120.23879,43.83986],[-120.23877,43.83761],[-120.24302,43.83177],[-120.24516,43.83119],[-120.24517,43.82831],[-120.24602,43.82599],[-120.24501,43.82092],[-120.24179,43.82075],[-120.23912,43.82195],[-120.23764,43.82173],[-120.23546,43.82033],[-120.23693,43.81811],[-120.23706,43.81533],[-120.24064,43.81316],[-120.2416,43.81138],[-120.24153,43.81012],[-120.24058,43.80911],[-120.24104,43.80723],[-120.23757,43.80435],[-120.23903,43.80232],[-120.24079,43.802],[-120.23901,43.80016],[-120.23903,43.79692],[-120.24016,43.79397],[-120.24321,43.79261],[-120.24608,43.78952],[-120.24717,43.78739],[-120.247,43.78585],[-120.25276,43.78473],[-120.25652,43.78689]]},"rap":{"CloverCreek":[[1986,14.75,17.953,22.456,3.692],[1987,12.016,19.196,24.39,2.69],[1988,12.119,18.738,23.231,1.326],[1989,11.243,18.459,25.018,2.067],[1990,12.137,19.142,21.737,2.951],[1991,10.177,18.395,21.476,3.232],[1992,12.99,17.236,22.402,0.785],[1993,9.608,16.31,32.448,3.096],[1994,9.786,19.276,29.27,2.841],[1995,10.078,18.162,26.019,4.674],[1996,14.817,16.803,26.511,2.425],[1997,14.26,15.611,24.822,3.234],[1998,11.099,15.855,27.212,3.475],[1999,10.137,16.62,29.1,2.374],[2000,10.818,18.04,26.15,3.197],[2001,12.504,15.004,23.06,3.494],[2002,13.262,14.589,24.536,3.488],[2003,13.797,15.015,20.997,3.667],[2004,13.929,16.556,22.31,2.268],[2005,13.774,15.732,28.417,4.311],[2006,13.917,14.478,26.536,2.93],[2007,14.676,12.38,24.503,3.296],[2008,13.805,12.797,25.122,3.993],[2009,14.22,13.488,25.66,3.35],[2010,14.281,15.799,25.501,3.73],[2011,15.112,14.967,22.019,5.232],[2012,14.502,10.507,21.768,4.818],[2013,14.212,10.637,23.753,4.84],[2014,18.059,11.575,25.366,4.824],[2015,18.737,10.602,19.712,6.549],[2016,17.421,13.195,21.657,3.596],[2017,18.014,11.633,27.292,4.038],[2018,18.75,11.261,23.247,3.294],[2019,19.186,12.459,22.579,3.123],[2020,18.814,13.086,25.15,3.696],[2021,18.079,12.365,23.128,4.008],[2022,17.647,11.812,23.439,4.905],[2023,19.392,12.082,21.504,3.959],[2024,20.268,12.015,24.957,3.548],[2025,21.58,11.45,18.617,3.208]]},"climate":{"CloverCreek":[[1981,291.537],[1982,461.042],[1983,441.315],[1984,453.627],[1985,300.114],[1986,339.604],[1987,305.241],[1988,240.094],[1989,323.649],[1990,234.908],[1991,284.046],[1992,308.412],[1993,446.548],[1994,205.648],[1995,352.431],[1996,383.84],[1997,425.619],[1998,405.886],[1999,279.059],[2000,263.389],[2001,237.725],[2002,203.022],[2003,258.596],[2004,334.525],[2005,321.504],[2006,386.221],[2007,238.832],[2008,247.698],[2009,304.511],[2010,314.944],[2011,361.871],[2012,256.81],[2013,339.901],[2014,259.811],[2015,310.611],[2016,304.775],[2017,301.201],[2018,209.352],[2019,404.879],[2020,227.712],[2021,176.06],[2022,249.291],[2023,295.411],[2024,245.401],[2025,289.772],[2026,238.855]]},"openet":{"CloverCreek":[[2000,420.45],[2001,384.72],[2002,408.1],[2003,423.54],[2004,400.72],[2005,444.55],[2006,399.42],[2007,431.79],[2008,373.78],[2009,425.69],[2010,467.24],[2011,413.98],[2012,408.15],[2013,385.48],[2014,499.01],[2015,484.04],[2016,483.02],[2017,423.56],[2018,485.5],[2019,469.32],[2020,483.12],[2021,497.13],[2022,490.21],[2023,482.26],[2024,502.16]]},"record":{"rap_last":2025,"openet_last":"2024-12"},"notes":["Satellite ET detects change; it does not measure water saved (rule S16)."],"station":{"record_first":"2024-10-09","instruments":"3 wells, outlet flume, upstream culvert, 2 weather stations (upper: LI-710 ET, snow depth), 5 soil-moisture stations, 3 cameras, barometer","springs_mapped":38},"prog":{"sites":[{"id":"camp","name":"Camp Creek (CCPWS) producer guide","url":"https://ecohydrology-327.github.io/ccpws-producer/"},{"id":"clover","name":"Clover Creek","url":"https://ecohydrology-327.github.io/ccpws-producer/clover/"},{"id":"drewsey","name":"Drewsey","url":"https://ecohydrology-327.github.io/ccpws-producer/drewsey/"}]},"here":"clover"};
+/* Shared code for the site dashboards (dashboard/shared, NEXT-SITE a): program bar, tabs, Metric/English units,
+   number formatting, sortable tables, a tile-free SVG point map and a small Chart.js wrapper. A fix here reaches every site page. */
+var SITE = { units: 'english', charts: {}, renderers: {} };   // English first (lab change, 169th chat; as on the producer page)
+try { var _u = localStorage.getItem('ccpws_site_units2'); if (_u === 'english' || _u === 'metric') SITE.units = _u; } catch (e) {}
+
+// unit table: metric unit -> [English unit, factor, English decimals offset]
+SITE.U = {
+  m: ['ft', 3.28084], km: ['mi', 0.621371], mm: ['in', 1 / 25.4], ha: ['ac', 2.47105], km2: ['mi²', 0.386102],
+  L_s: ['gpm', 15.8503], Lps_cfs: ['cfs', 1 / 28.3168], C: ['°F', null], per100km2: ['per 100 mi²', 2.58999], cm: ['in', 1 / 2.54], m3: ['ac-ft', 1 / 1233.48], kg_ha: ['lb/ac', 0.892179]
+};
+SITE.LABEL = { m: 'm', km: 'km', mm: 'mm', ha: 'ha', km2: 'km²', L_s: 'L/s', Lps_cfs: 'L/s', C: '°C', per100km2: 'per 100 km²', cm: 'cm', m3: 'm³', kg_ha: 'kg/ha' };
+SITE.conv = function (v, u) {
+  if (v === null || v === undefined || isNaN(v)) return null;
+  if (SITE.units === 'metric' || !SITE.U[u]) return v;
+  if (u === 'C') return v * 9 / 5 + 32;
+  return v * SITE.U[u][1];
+};
+SITE.ul = function (u) { return (SITE.units === 'metric' || !SITE.U[u]) ? (SITE.LABEL[u] || u) : SITE.U[u][0]; };
+SITE.fmt = function (v, d) {
+  if (v === null || v === undefined || isNaN(v)) return '–';
+  return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+};
+// <span data-v="1479.3" data-u="ha" data-d="0"></span> -> converted value; data-show-unit="0" hides the unit
+SITE.applyUnits = function (root) {
+  (root || document).querySelectorAll('[data-v]').forEach(function (el) {
+    var u = el.getAttribute('data-u'), d = +(el.getAttribute('data-d') || 0), de = el.getAttribute('data-de');
+    if (SITE.units === 'english' && de !== null) d = +de;
+    var vals = el.getAttribute('data-v').split('|').map(function (x) { return SITE.fmt(SITE.conv(+x, u), d); });
+    var txt = vals.join(el.getAttribute('data-sep') || '–');
+    if (u && el.getAttribute('data-show-unit') !== '0') txt += ' ' + SITE.ul(u);
+    el.textContent = txt;
+  });
+  document.querySelectorAll('[data-ul]').forEach(function (el) { el.textContent = SITE.ul(el.getAttribute('data-ul')); });
+};
+// <span data-k="flume.WY2025_mm" data-u="mm" data-d="0"></span>: value read from the page's data object (no typed numbers)
+SITE.bind = function (obj) {
+  document.querySelectorAll('[data-k]').forEach(function (el) {
+    var v = el.getAttribute('data-k').split('.').reduce(function (o, k) { return (o === undefined || o === null) ? undefined : o[k]; }, obj);
+    if (v === undefined || v === null) { el.textContent = '?'; el.style.color = '#b91c1c'; el.title = 'missing in data: ' + el.getAttribute('data-k'); return; }
+    if (el.hasAttribute('data-raw')) { el.textContent = String(v); return; }   // years, dates: print as stored (247th chat)
+    if (Array.isArray(v)) v = v.join('|');
+    if (typeof v === 'string' && isNaN(+v.split('|')[0])) { el.textContent = v; return; }
+    el.setAttribute('data-v', v);
+  });
+};
+SITE.setUnits = function (u) {
+  SITE.units = u; try { localStorage.setItem('ccpws_site_units2', u); } catch (e) {}
+  document.querySelectorAll('.unitsw button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-units') === u); });
+  SITE.applyUnits(); SITE.rerender();
+};
+SITE.rerender = function () { Object.keys(SITE.renderers).forEach(function (k) { if (SITE.renderers[k].done) SITE.renderers[k].fn(); }); };
+SITE.onTab = function (id, fn) {   // a second renderer for the same tab is chained after the first (169th chat)
+  var prev = SITE.renderers[id]; SITE.renderers[id] = { fn: prev ? function () { prev.fn(); fn(); } : fn, done: false };
+};
+SITE.showTab = function (id) {
+  document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('active', t.id === id); });
+  document.querySelectorAll('.tabbtn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === id); });
+  var r = SITE.renderers[id]; if (r) { r.fn(); r.done = true; }
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+};
+SITE.chart = function (id, cfg) {
+  if (SITE.charts[id]) SITE.charts[id].destroy();
+  var el = document.getElementById(id); if (!el || typeof Chart === 'undefined') return null;
+  cfg.options = cfg.options || {}; cfg.options.responsive = true; cfg.options.maintainAspectRatio = false;
+  cfg.options.animation = false;
+  SITE.charts[id] = new Chart(el.getContext('2d'), cfg); return SITE.charts[id];
+};
+SITE.progbar = function (prog, here) {
+  var el = document.getElementById('progbar'); if (!el) return;
+  var h = '<span style="font-weight:800;color:#fff">OSU Ecohydrology Lab · juniper program</span>';
+  prog.sites.forEach(function (s) {
+    if (s.id === here) h += '<span class="here">● ' + s.name + '</span>';
+    else if (s.url) h += '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.name + ' ↗</a>';
+    else h += '<span class="off" title="' + (s.status || '') + '">' + s.name + ' (' + (s.status || 'no page yet').split(' (')[0] + ')</span>';
+  });
+  el.innerHTML = h;
+};
+// sortable table: cols = [{k, label, num, u, d, f(row)}]
+SITE.table = function (elId, rows, cols) {
+  var el = document.getElementById(elId); if (!el) return; el.style.overflowX = 'auto';
+  var st = el._sort || { k: null, dir: 1 };
+  var r = rows.slice();
+  if (st.k) r.sort(function (a, b) { var x = a[st.k], y = b[st.k]; if (x === null || x === undefined || x === '') return 1; if (y === null || y === undefined || y === '') return -1; return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+  var h = '<table class="t"><thead><tr>' + cols.map(function (c) {
+    var lab = c.label + (c.u ? ' (' + SITE.ul(c.u) + ')' : '');
+    return '<th class="' + (c.num ? 'n' : '') + '" data-k="' + c.k + '">' + lab + (st.k === c.k ? (st.dir > 0 ? ' ▲' : ' ▼') : '') + '</th>';
+  }).join('') + '</tr></thead><tbody>';
+  r.forEach(function (row) {
+    h += '<tr>' + cols.map(function (c) {
+      var v = c.f ? c.f(row) : row[c.k];
+      if (c.num && !c.f) v = SITE.fmt(c.u ? SITE.conv(v, c.u) : v, (SITE.units === 'english' && c.de !== undefined) ? c.de : (c.d || 0));
+      return '<td class="' + (c.num ? 'n' : '') + '">' + (v === null || v === undefined ? '' : v) + '</td>';
+    }).join('') + '</tr>';
+  });
+  el.innerHTML = h + '</tbody></table>';
+  el.querySelectorAll('th').forEach(function (th) {
+    th.onclick = function () { var k = th.getAttribute('data-k'); el._sort = { k: k, dir: (st.k === k ? -st.dir : 1) }; SITE.table(elId, rows, cols); };
+  });
+};
+// tile-free point map: outline = [[[lon,lat],...],...], layers = [{pts:[{lon,lat,label,html}], color, r, shape}]
+SITE.map = function (elId, outline, layers, opts) {
+  var el = document.getElementById(elId); if (!el) return; opts = opts || {};
+  var all = []; outline.forEach(function (p) { all = all.concat(p); }); layers.forEach(function (L) { L.pts.forEach(function (p) { all.push([p.lon, p.lat]); }); });
+  var x0 = Math.min.apply(null, all.map(function (a) { return a[0]; })), x1 = Math.max.apply(null, all.map(function (a) { return a[0]; }));
+  var y0 = Math.min.apply(null, all.map(function (a) { return a[1]; })), y1 = Math.max.apply(null, all.map(function (a) { return a[1]; }));
+  var k = Math.cos((y0 + y1) / 2 * Math.PI / 180), pad = 24, MW = opts.maxW || 640, MH = opts.maxH || 560;
+  var sx = Math.min((MW - 2 * pad) / ((x1 - x0) * k), (MH - 2 * pad) / (y1 - y0));
+  var W = Math.round((x1 - x0) * k * sx + 2 * pad + 150), H = Math.round((y1 - y0) * sx + 2 * pad);   // +150 px right margin for labels
+  var P = function (lon, lat) { return [pad + (lon - x0) * k * sx, H - pad - (lat - y0) * sx]; };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+  outline.forEach(function (poly) { s += '<path d="M' + poly.map(function (c) { var q = P(c[0], c[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join('L') + 'Z" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>'; });
+  // scale bar 1 km
+  var kmdeg = 1 / (111.32 * k), q0 = P(x0 + (x1 - x0) * 0.04, y0 + (y1 - y0) * 0.02), len = kmdeg * k * sx;
+  s += '<line x1="' + q0[0] + '" y1="' + (H - 10) + '" x2="' + (q0[0] + len) + '" y2="' + (H - 10) + '" stroke="#334155" stroke-width="3"/><text x="' + (q0[0] + len + 6) + '" y="' + (H - 6) + '" font-size="11" fill="#334155">1 km (0.62 mi)</text>';
+  s += '<text x="' + (W - 18) + '" y="22" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">N</text><path d="M' + (W - 18) + ',26 l-5,12 l5,-3 l5,3z" fill="#334155"/>';
+  var id = 0, tips = [];
+  layers.forEach(function (L) {
+    L.pts.forEach(function (p) {
+      var q = P(p.lon, p.lat), r = L.r || 5; tips.push(p.html || p.label || '');
+      if (L.shape === 'square') s += '<rect data-i="' + id + '" x="' + (q[0] - r) + '" y="' + (q[1] - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="' + L.color + '" stroke="#fff" stroke-width="1.2"/>';
+      else if (L.shape === 'tri') s += '<path data-i="' + id + '" d="M' + q[0] + ',' + (q[1] - r - 1) + ' l' + (r + 1) + ',' + (2 * r) + ' l-' + (2 * r + 2) + ',0z" fill="' + L.color + '" stroke="#fff" stroke-width="1.2"/>';
+      else s += '<circle data-i="' + id + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" fill="' + L.color + '" stroke="' + (L.stroke || '#fff') + '" stroke-width="1.2" fill-opacity="' + (L.op || 0.95) + '"/>';
+      if (L.labels) {   // optional p.anchor ('start'|'middle'|'end'), p.dx, p.dy (Drewsey V2, 247th chat); default = right of the point
+        var an = p.anchor || 'start', lx = q[0] + (p.dx !== undefined ? p.dx : (an === 'end' ? -(r + 3) : an === 'middle' ? 0 : r + 3)), ly = q[1] + (p.dy !== undefined ? p.dy : 4);
+        s += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + an + '" font-size="' + (L.fs || 11) + '" font-weight="700" fill="' + (L.tc || '#0f172a') + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + p.label + '</text>';
+      }
+      id++;
+    });
+  });
+  el.innerHTML = s + '</svg><div class="tip"></div>';
+  var tip = el.querySelector('.tip');
+  el.querySelectorAll('[data-i]').forEach(function (n) {
+    n.style.cursor = 'pointer';
+    n.addEventListener('mouseenter', function () { tip.innerHTML = tips[+n.getAttribute('data-i')]; tip.style.display = 'block'; });
+    n.addEventListener('mousemove', function (e) { var b = el.getBoundingClientRect(); tip.style.left = (e.clientX - b.left + 12) + 'px'; tip.style.top = (e.clientY - b.top + 12) + 'px'; });
+    n.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    n.addEventListener('click', function (e) { var b = el.getBoundingClientRect(); tip.innerHTML = tips[+n.getAttribute('data-i')]; tip.style.display = 'block'; tip.style.left = (e.clientX - b.left + 12) + 'px'; tip.style.top = (e.clientY - b.top + 12) + 'px'; });
+  });
+};
+SITE.dates = function (start, n) { var d0 = new Date(start + 'T00:00:00Z'), out = []; for (var i = 0; i < n; i++) { out.push(new Date(d0.getTime() + i * 864e5).toISOString().slice(0, 10)); } return out; };
+SITE.init = function (prog, here, firstTab, data) {
+  SITE.progbar(prog, here); if (data) SITE.bind(data);
+  document.querySelectorAll('.tabbtn').forEach(function (b) { b.onclick = function () { SITE.showTab(b.getAttribute('data-tab')); }; });
+  document.querySelectorAll('.unitsw button').forEach(function (b) { b.onclick = function () { SITE.setUnits(b.getAttribute('data-units')); }; b.classList.toggle('on', b.getAttribute('data-units') === SITE.units); });
+  if (typeof Chart !== 'undefined') { Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif'; Chart.defaults.color = '#334155'; }
+  SITE.applyUnits();
+  var h = (location.hash || '').slice(1); SITE.showTab(document.getElementById(h) && document.getElementById(h).classList.contains('tab') ? h : firstTab);
+};
+
+/* Public site overview (SITE-PUB c, 247th chat): one scrolling page, satellite baselines only. Data = PUB (scripts/171). */
+(function () {
+  var D = PUB, B = Object.keys(D.basins), C = function (b) { return D.basins[b].color; }, N = function (b) { return D.basins[b].name; };
+  var ax = function (t) { return { title: { display: true, text: t }, grid: { color: '#eef2f7' } }; };
+  var yr = { type: 'linear', ticks: { callback: function (v) { return String(v); } } };
+  var yb = function (k) { var a = []; B.forEach(function (b) { D[k][b].forEach(function (r) { a.push(r[0]); }); }); return { min: Math.min.apply(null, a), max: Math.max.apply(null, a) }; };
+  var ds = function (b, pts) { return { label: N(b), data: pts, borderColor: C(b), backgroundColor: C(b), pointRadius: 2, borderWidth: 2 }; };
+  var tt = function (pre) { return { tooltip: { callbacks: { title: function (i) { return pre + i[0].raw.x; } } }, legend: { display: B.length > 1 } }; };
+  SITE.onTab('t-all', function () {
+    var layers = B.map(function (b) {
+      var o = D.outline[b], A = 0, cx = 0, cy = 0;
+      for (var i = 0, j = o.length - 1; i < o.length; j = i++) { var f = o[j][0] * o[i][1] - o[i][0] * o[j][1]; A += f; cx += (o[j][0] + o[i][0]) * f; cy += (o[j][1] + o[i][1]) * f; }
+      return { pts: [{ lon: cx / (3 * A), lat: cy / (3 * A), label: N(b), anchor: ((D.label_anchor || {})[b] || ['start'])[0], dy: ((D.label_anchor || {})[b] || [])[1], html: '<b>' + N(b) + '</b> (' + D.basins[b].role + ')<br>' + SITE.fmt(SITE.conv(D.basins[b].ha, 'ha'), 0) + ' ' + SITE.ul('ha') }], color: C(b), tc: C(b), fs: 13, r: 6, labels: true };
+    });
+    SITE.map('map', B.map(function (b) { return D.outline[b]; }), layers, { maxW: 600, maxH: 460 });
+    SITE.chart('c-tre', { type: 'line', data: { datasets: B.map(function (b) { return ds(b, D.rap[b].map(function (r) { return { x: r[0], y: r[1] }; })); }) },
+      options: { scales: { x: Object.assign({}, yr, yb('rap'), { title: { display: true, text: 'Year' } }), y: ax('Tree cover (%)') }, plugins: tt('') } });
+    var wy = function (k) { return B.map(function (b) { return ds(b, D[k][b].map(function (r) { return { x: r[0], y: SITE.conv(r[1], 'mm') }; })); }); };
+    var o2 = function (t, k) { return { scales: { x: Object.assign({}, yr, yb(k), { title: { display: true, text: 'Water year' } }), y: ax(t + ' (' + SITE.ul('mm') + ')') }, plugins: tt('WY') }; };
+    SITE.chart('c-p', { type: 'line', data: { datasets: wy('climate') }, options: o2('Precipitation', 'climate') });
+    SITE.chart('c-et', { type: 'line', data: { datasets: wy('openet') }, options: o2('Evapotranspiration', 'openet') });
+    if (D.blm_by_year && document.getElementById('c-blm')) {
+      var ys = []; D.blm_by_year.forEach(function (r) { if (ys.indexOf(r.fy) < 0) ys.push(r.fy); }); ys.sort();
+      SITE.chart('c-blm', { type: 'bar', data: { labels: ys.map(String), datasets: B.map(function (b) { return { label: N(b), backgroundColor: C(b), data: ys.map(function (y) { var r = D.blm_by_year.filter(function (q) { return q.basin === b && q.fy === y; })[0]; return r ? SITE.conv(r.new_ground_ha, 'ha') : 0; }) }; }) },
+        options: { scales: { x: { title: { display: true, text: 'BLM fiscal year' } }, y: ax('Area newly treated (' + SITE.ul('ha') + ')') } } });
+    }
+    if (D.paired && document.getElementById('tb-paired')) {
+      var nm = function (s) { return s.replace('CoalMine', 'Coal Mine').replace('Mule', 'Mule Creek').replace('Otis', 'Otis Creek').replace('(all)', '').replace('(unflagged)', '(without earlier tree-cover drops)'); };
+      SITE.table('tb-paired', D.paired.map(function (r) { return { pair: nm(r.treated) + ' vs ' + nm(r.control), years: r.years, r: r.r, m5: r.MDC_5yr_mm, p5: r.MDC_5yr_pct }; }), [
+        { k: 'pair', label: 'Pair' }, { k: 'years', label: 'Years before cutting' }, { k: 'r', label: 'Correlation r', num: true, d: 2 },
+        { k: 'm5', label: 'Detectable change, 5-yr mean', num: true, u: 'mm', d: 0, de: 1 }, { k: 'p5', label: '% of ET', num: true, d: 1 }]);
+    }
+  });
+  SITE.init(D.prog, D.here, 't-all', D);
+})();
+</script>
+</body>
+</html>
