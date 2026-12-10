@@ -132,6 +132,12 @@ p { margin: 0; }
 .hero-photo .formal { font: 700 clamp(1rem, 1.8vw, 1.2rem)/1.3 var(--f-display); color: #F3E9C9; max-width: 62ch; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
 .hero-photo .formal span { display: block; font: 600 0.88rem/1.4 var(--f-body); color: #E6DDBF; margin-top: 2px; }
 .hero-photo .lede { color: #fff; max-width: 64ch; font-size: clamp(1.04rem, 2.1vw, 1.22rem); line-height: 1.5; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+/* CITE-TOP (246th chat): suggested citation, top-right corner of the hero; photo credit moves to the bottom-right */
+.hero-photo .hero-cite { position: absolute; top: 18px; right: 16px; max-width: 46ch; margin: 0; padding: 9px 12px; background: rgba(14,22,15,.62); border: 1px solid rgba(255,255,255,.22); border-radius: 6px; font: 400 0.76rem/1.45 var(--f-body); color: #F3EFE2; text-align: left; overflow-wrap: anywhere; backdrop-filter: blur(2px); }
+.hero-photo .hero-cite b { color: #FFE2A0; font-weight: 700; }
+.hero-photo .meadow figcaption.credit { top: auto; bottom: 8px; }
+@media (min-width: 901px) { .hero-photo .over { padding-top: 168px; } }
+@media (max-width: 900px) { .hero-photo .meadow figcaption.credit { top: 10px; bottom: auto; } .hero-photo .hero-cite { position: static; order: 99; max-width: 64ch; margin-top: 6px; } }
 @media (max-width: 600px) { .hero.hero-photo { min-height: 76vh; } .hero-photo .credit { left: 14px; right: 14px; text-align: left; } }
 
 /* Statewide Stakes Strip (moved up for lawmakers & funders) */
@@ -497,6 +503,9 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
     <figcaption class="credit">The Camp Creek meadow, where the Jensen and Mays watersheds drain. Photo: OSU Ecohydrology Lab.</figcaption>
   </figure>
   <div class="wrap over">
+    <aside class="hero-cite" aria-label="Suggested citation"><!-- CITE-TOP, 246th chat (PI 2026-12-09) -->
+      <b>Suggested citation:</b> Ochoa, C.G., and OSU Ecohydrology Lab. 2026. The Camp Creek Paired Watershed Study (CCPWS): What happens to the water when juniper is cut? OSU Ecohydrology Lab, Oregon State University, Corvallis, OR.
+    </aside>
     <div class="eyebrow">Camp Creek Paired Watershed Study &middot; central Oregon &middot; 1994 to 2026</div>
     <h1>What happens to the water when juniper is cut?</h1>
     <p class="formal">The Ecological and Hydrological Response to Western Juniper Control<span>Ecohydrology Lab, Oregon State University</span></p>
@@ -1724,7 +1733,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     $('bTake').innerHTML = takeHTML();
     $('bMore').innerHTML = ['stand', 'sapl', 'scale'].map(key => { const [h, v, w] = P[key]; return `<p><b>${h}: ${v}</b> ${w}</p>`; }).join('');
     const d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    $('bCite').innerHTML = `<b>Suggested citation:</b> Ochoa, C.G., and OSU Ecohydrology Lab. 2026. What happens to the water when juniper is cut? Camp Creek Paired Watershed Study 2-page brief. OSU Ecohydrology Lab, Oregon State University, Corvallis, OR. Printed ${d}.`;
+    $('bCite').innerHTML = `<b>Suggested citation:</b> Ochoa, C.G., and OSU Ecohydrology Lab. 2026. The Camp Creek Paired Watershed Study (CCPWS): What happens to the water when juniper is cut? Camp Creek Paired Watershed Study 2-page brief. OSU Ecohydrology Lab, Oregon State University, Corvallis, OR. Printed ${d}.`;
     const cp = (a, b) => { if ($(a) && $(b) && $(b).currentSrc !== undefined) $(a).src = $(b).currentSrc || $(b).src; };
     cp('bImg05', 'imgM2005'); cp('bImg26', 'imgM2026');
   }
