@@ -467,6 +467,46 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
   .b-lab { font-weight: 800; font-size: 12pt; color: #3D7A1C; white-space: nowrap; }
   .b-cite { margin: 0; font-size: 8pt; line-height: 1.3; color: #5a6152; }
 }
+
+/* STORY + FACT SHEETS (282nd chat) */
+.fs-btn { text-decoration: none; }
+@media (min-width: 721px) { .fs-btn { display: inline-flex; align-items: center; } }   /* phone: hidden like the other print buttons (prepublish 428 px overflow, 283rd chat) */
+.story .st-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
+.story .st-nav button { font: 700 0.8rem/1 var(--f-body); padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.story .st-nav button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.story .st-nav button span { opacity: .7; margin-right: 4px; }
+.st-stage { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; outline-offset: 3px; }
+@media (max-width: 860px) { .st-stage { grid-template-columns: 1fr; } }
+.st-art { margin: 0; } .st-art img { width: 100%; height: auto; border-radius: 8px; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2); }
+.st-art .credit { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+.st-no { font: 800 0.78rem/1 var(--f-display); letter-spacing: .08em; color: var(--ochre-ink); text-transform: uppercase; }
+.st-text h3 { font: 800 1.35rem/1.15 var(--f-display); margin: 6px 0 10px; }
+.st-bubble { position: relative; background: var(--band); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+.st-bubble::after { content: ""; position: absolute; left: 22px; bottom: -9px; width: 14px; height: 14px; background: var(--band); border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); transform: rotate(45deg); }
+.st-bubble.water { background: #E3F2FA; border-color: #8CC3E3; } .st-bubble.water::after { background: #E3F2FA; border-color: #8CC3E3; }
+:root[data-theme="dark"] .st-bubble.water, :root[data-theme="dark"] .st-bubble.water::after { background: #17303D; border-color: #2E5D78; }
+.st-who { display: block; font: 700 0.75rem/1.2 var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.st-say { display: block; font-size: 1.02rem; font-style: italic; margin-top: 3px; }
+.st-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.st-chip { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 7px 10px; background: var(--bg); }
+.st-chip.m { border-left-color: var(--treated); } .st-chip.j { border-left-color: var(--control); } .st-chip.w { border-left-color: var(--wet); }
+.st-chip b { display: block; font: 800 1.25rem/1.1 var(--f-display); } .st-chip span { font-size: 0.82rem; color: var(--muted); }
+.st-tool { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .st-tool:empty { display: none; }
+.st-tool button { font: 600 0.8rem/1 var(--f-body); padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.st-tool button[aria-pressed="true"] { border-color: var(--juniper); background: var(--juniper); color: #fff; }
+.st-more { font-size: 0.92rem; margin: 0 0 10px; } .st-more a { color: var(--accent); }
+.st-btns { display: flex; gap: 8px; } .st-btns button { flex: 1; font: 700 0.88rem/1 var(--f-body); padding: 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.st-btns button:hover, .story .st-nav button:hover { border-color: var(--accent); }
+.st-btns button:disabled { opacity: .4; cursor: default; }
+.fs-pack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 14px; margin: 14px 0; }
+@media (max-width: 860px) { .fs-pack { grid-template-columns: 1fr; } }
+.fs-main { display: flex; flex-direction: column; justify-content: center; gap: 6px; text-decoration: none; color: var(--accent-ink); background: var(--accent); border-radius: var(--r); padding: 18px; }
+.fs-main b { font: 800 1.2rem/1.2 var(--f-display); } .fs-main span { font-size: 0.9rem; opacity: .92; } .fs-main:hover { filter: brightness(1.08); }
+.fs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+.fs-list a { display: flex; gap: 8px; align-items: baseline; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; }
+.fs-list a:hover { border-color: var(--accent); } .fs-list a b { color: var(--accent); white-space: nowrap; } .fs-list a i { font-style: normal; color: var(--muted); font-size: 0.78rem; margin-left: auto; white-space: nowrap; }
+.fs-print { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; }
+.fs-print h3 { margin: 0 0 6px; } .fs-print ul { margin: 0 0 8px; padding-left: 20px; } .fs-print li { margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -477,6 +517,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
   <div class="wrap">
     <button type="button" class="chap-toggle" id="chapToggle" aria-expanded="false" aria-controls="chapters">Sections</button>
     <nav aria-label="Chapters" id="chapters">
+      <a href="#story">Story</a>
       <a href="#photos">Before &amp; after</a>
       <a href="#wateruse">Water use</a>
       <a href="#changes">After the cut</a>
@@ -484,6 +525,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
       <a href="#takehome">For managers</a>
       <a href="#scale-tool">Scale translator</a>
       <a href="#next">What's next</a>
+      <a href="#factsheets">Fact sheets</a>
       <a href="#about">About &amp; contact</a>
     </nav>
     <div class="bar-actions">
@@ -491,6 +533,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
         <button type="button" class="u-main" id="uEnglish" aria-pressed="true" title="Feet, inches, acre-feet, gallons, &deg;F">English units</button>
         <button type="button" class="u-alt" id="uMetric" aria-pressed="false" title="Show metric units (m, mm, m&sup3;, &deg;C)">Metric</button>
       </div>
+      <a class="print-btn fs-btn" href="#factsheets" title="Download or print the nine one-page fact sheets (PDF)">Fact sheets (PDF)</a>
       <button type="button" class="print-btn" id="printBrief" title="Prints a 2-page summary (headline numbers, streamflow chart, take-home points, contact)">Print 2-page brief</button><!-- PRINT-BRIEF (a) 240th chat -->
     </div>
   </div>
@@ -564,6 +607,30 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
 </div>
 
 <main>
+<!-- STORY (282nd chat, PI 2026-12-19): cartoon explainer "Two slopes, one storm", after the PI's AI mock-up. Panels and chips are filled by
+     renderStory() in 11_app.js from DATA (same numbers as the rest of the page). Illustrations: AI-generated for the lab (credit wording PI 2026-12-19: no tool name). -->
+<section class="block story" id="story" aria-label="The story in pictures">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">The story in pictures &middot; 9 short panels</div>
+      <h2>Two slopes, one storm</h2>
+      <p class="muted">Follow two raindrops, one on each watershed, to see what changed after the juniper cut. Use the arrows, the numbered buttons, or the left and right keys. Every number comes from the lab's measurements shown further down this page.</p>
+    </div>
+    <div class="st-nav" role="tablist" aria-label="Story panels" id="stDots"></div>
+    <div class="st-stage" id="stStage" tabindex="0" aria-roledescription="carousel" aria-label="Camp Creek story">
+      <figure class="st-art"><img id="stImg" alt="" width="960" height="540"><figcaption class="credit">Illustration: AI-generated for the OSU Ecohydrology Lab; not to scale.</figcaption></figure>
+      <div class="st-text" aria-live="polite">
+        <div class="st-no" id="stNo"></div>
+        <h3 id="stTitle"></h3>
+        <div class="st-bubble"><span class="st-who" id="stWho"></span><span class="st-say" id="stSay"></span></div>
+        <div class="st-chips" id="stChips"></div>
+        <div class="st-tool" id="stTool"></div>
+        <p class="st-more" id="stMore"></p>
+        <div class="st-btns"><button type="button" class="st-prev" id="stPrev" aria-label="Previous panel">&larr; Previous</button><button type="button" class="st-next" id="stNext" aria-label="Next panel">Next &rarr;</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="block band" id="photos">
   <div class="wrap">
     <div class="prose">
@@ -813,7 +880,7 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
         <div class="stats" id="climStats"></div>
         <div class="xchart" id="chPrecip"></div>
         <div class="xchart" id="chVpd"></div>
-        <div class="xlegend"><span><b style="background:var(--wet)"></b>Yearly precipitation</span><span><i style="border-color:var(--ochre)"></i>Peak air dryness (VPD)</span><span><i class="dash" style="border-color:var(--ink)"></i>Long-term trend (Sen slope)</span><span><b style="background:var(--surface-2)"></b>Study years (1994 on)</span></div>
+        <div class="xlegend"><span><b style="background:var(--wet)"></b>Yearly precipitation</span><span><i style="border-color:var(--ochre)"></i>Air dryness, driest month (VPD)</span><span><i class="dash" style="border-color:var(--ink)"></i>Long-term trend (Sen slope)</span><span><b style="background:var(--surface-2)"></b>Study years (1994 on)</span></div>
       </article>
 
       <article class="xcard" id="xSoil">
@@ -943,6 +1010,30 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
   </div>
 </section>
 
+<!-- FACT SHEETS (282nd chat, PI 2026-12-19): provisional release of FS-01..FS-09. PDFs sit next to the page in factsheets/ (public site and preview). -->
+<section class="block" id="factsheets" aria-label="Fact sheets to download and print">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Fact sheets &middot; provisional release, December 2026</div>
+      <h2>Take it with you: nine one-page fact sheets</h2>
+      <p>Each sheet covers one finding on one page, with a chart, a photo, a plain-language summary and a citation. Download the full packet to share with a colleague, an Extension office or a landowner, or pick a single sheet for a meeting.</p>
+    </div>
+    <div class="fs-pack">
+      <a class="fs-main" href="factsheets/CampCreek_Findings_FS-01_to_FS-09_v0.7_PROVISIONAL.pdf" download>
+        <b>Download the full packet (PDF, 10 pages)</b><span>Cover page with contents and how to print, then fact sheets FS-01 to FS-09</span></a>
+      <ul class="fs-list" id="fsList"></ul>
+    </div>
+    <div class="fs-print">
+      <h3>What to print</h3>
+      <ul>
+        <li><b>One topic, one meeting:</b> print the single sheet (one page each).</li>
+        <li><b>Field day or Extension visit:</b> print the 2-page brief (button at the top of this page) and add the one or two sheets your audience cares about most, for example FS-01 streamflow and FS-05 forage for producers.</li>
+        <li><b>Full picture for agency staff or a funder:</b> print the whole packet (10 pages) together with the 2-page brief.</li>
+      </ul>
+      <p class="muted small">Provisional: these sheets are released now so they can be used; the lab may update values as analysis continues, especially on FS-07 (soil carbon) and FS-09 (satellite tools). Technical notes with methods and statistics will follow. Questions and comments: Dr. Carlos Ochoa (Carlos.Ochoa@oregonstate.edu).</p>
+    </div>
+  </div>
+</section>
 <section class="block band" id="about">
   <div class="wrap">
     <div class="prose">
@@ -1377,9 +1468,9 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     const ft = f => eng() ? fmt(f, 1) + ' ft' : fmt(f * 0.3048, 2) + ' m';
     const zeroThresh = eng() ? 'under 0.05 gpm' : 'under 0.2 L/min';
     $('spBig').innerHTML = `${q(S.dryMin30)}<small>median lowest 30-day flow of the Mays spring in ${S.nDry} dry water years after the cut. Jensen's spring dropped to zero (${zeroThresh}) in ${S.jZero} of ${S.nPost} years.</small>`;
-    $('spSay').textContent = `Mays spring naturally yielded more than Jensen even before the cut (${fmt(S.preRatio, 1)}× in WY 2005), yet post-cut gains exceeded that baseline:`;
-    $('spList').innerHTML = `<li>~${fmt(Math.round((S.obsPredEarly - 1) * 10) * 10, 0)}% more springflow in WY 2007–2015 than predicted from Jensen's spring on the same days, using the two springs' pre-cut relationship (WY 2005); ~${v(S.extraAcftEarly)} extra/yr.</li>
-      <li>Shallow valley groundwater in Mays wells stood ~${ft(S.wellShiftFt)} higher than predicted from Jensen wells read on the same days, using the pre-cut relationship between the two (2006–2015, ${S.wellVisits} paired well visits).</li>
+    $('spSay').textContent = `The Mays spring already gave more water than the Jensen spring before the cut (${fmt(S.preRatio, 1)}× the Jensen volume in WY 2005). To see what changed, the two springs are compared on the same days, before and after the cut:`;
+    $('spList').innerHTML = `<li>In WY 2007–2015 the Mays spring gave about ${fmt(Math.round((S.obsPredEarly - 1) * 10) * 10, 0)}% more water than it did before the cut on days when the Jensen spring flowed at the same rate: about ${v(S.extraAcftEarly)} more a year. In WY 2016–2025 the gain was small, about ${fmt(Math.round((S.obsPredLate - 1) * 100), 0)}%.</li>
+      <li>After the cut, the water table in the Mays valley wells stood about ${ft(S.wellShiftFt)} higher than it did before the cut when the Jensen wells were at the same level (2006–2015, ${S.wellVisits} paired well visits).</li>
       <li>Summer spring decline slowed from ${S.halfPre} days to halve (2005) to ${S.halfPost} days post-cut, extending late-season stock and riparian water.</li>`;
     const Y = S.years.filter(r => r.y >= 2005), W = 560, Hh = 240, L = 40, R = 8, T = 26, B = 34, k = eng() ? 1 : LPM;
     const mx = niceMax(Math.max(...Y.flatMap(r => [r.m || 0, r.j || 0])) * k * 1.05), y = val => T + (Hh - T - B) * (1 - val / mx);
@@ -1404,7 +1495,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
       if (r.y % 5 === 0) s += `<text x="${x0}" y="${Hh - 14}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${r.y}</text>`;
     });
     $('chSprings').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Lowest 30-day flow of Mays and Jensen springs, 2005 to 2025">${s}</svg>`;
-    $('spMore').innerHTML = `<p>Springflow is measured at spring boxes in each watershed; shallow groundwater in valley wells (2004–2025). Mays WY 2023 has no value: the spring-box logger recorded zeros from 29 September 2022 to 9 April 2023 (a gap, not a dry spring), so that year is left out of all spring summaries (*).</p><p>Only one water year (2005) was measured pre-cut, and measurement methods changed in 2016, so 2016–2025 (${fmt(S.obsPredLate, 2)}× expected) is not directly comparable with 2007–2015 (${fmt(S.obsPredEarly, 2)}×).</p>`;
+    $('spMore').innerHTML = `<p>Springflow is measured at spring boxes in each watershed; shallow groundwater in valley wells (2004–2025). Mays WY 2023 has no value: the spring-box logger recorded zeros from 29 September 2022 to 9 April 2023 (a gap, not a dry spring), so that year is left out of all spring summaries (*).</p><p>Only one water year (2005) was measured before the cut.</p>`;
   }
 
   /* Synchronized Pick-a-Year Explorer + Linked Explore Charts */
@@ -1433,7 +1524,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     document.querySelectorAll('#yrPresets button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.yr === yCur));
 
     const tiles = [
-      ['Weather (gridMET)', pr != null ? flowTxt(pr) : '—', vpd != null ? `Peak air dryness (VPD): ${fmt(vpd, 2)} kPa` : ''],
+      ['Weather (gridMET)', pr != null ? flowTxt(pr) : '—', vpd != null ? `Air dryness, driest month (VPD): ${fmt(vpd, 2)} kPa` : ''],
       [`Root-zone soil (${eng() ? 'top 20 in' : 'top 50 cm'})`, sRow ? `${fmt(sRow.m, 1)}% vs ${fmt(sRow.j, 1)}%` : 'Pre-2016', sRow ? `Mays ${sgn(sRow.m - sRow.j, 1)} pts wetter${sRow.est ? ' (Jensen est.)' : ''}` : 'Soil sensors installed 2015'],
       ['Grass & forbs', hRow ? `${fmt(hRow.m / hRow.j, 1)}× on Mays` : 'Not clipped', hRow ? `Mays ${herbTxt(hRow.m)} vs Jensen ${herbTxt(hRow.j)}` : 'Clipped in 2018 & 2023–2026'],
       ['Spring 30-day low', spRow ? (spRow.m == null ? 'No value' : spFmt(spRow.m)) : 'No record', spRow ? (spRow.m == null ? 'Mays logger gap Oct 2022–Apr 2023' : `Mays vs Jensen ${spFmt(spRow.j)}`) : 'Spring boxes recorded 2005–2025'],
@@ -1499,7 +1590,7 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     $('climTitle').textContent = `Long-term climate, water years ${C.y0}–${C.y1}`;
     $('climStats').innerHTML = `<div class="stat"><b>${eng() ? sgn(C.pSlope / MM_IN, 2) + ' in/yr' : sgn(C.pSlope, 1) + ' mm/yr'}</b><span>statistically significant precipitation decline (p = ${C.pP})</span></div>
       <div class="stat"><b>${flowTxt(C.pEarly).replace('.0', '')} &rarr; ${flowTxt(C.pLate).replace('.0', '')}</b><span>mean precip, ${C.e0}–${C.e1} vs. ${C.l0}–${C.l1}</span></div>
-      <div class="stat"><b>${fmt(C.vEarly, 2)} &rarr; ${fmt(C.vLate, 2)} kPa</b><span>peak air dryness (VPD, ${sgn((C.vLate / C.vEarly - 1) * 100, 0)}%)</span></div>`;
+      <div class="stat"><b>${fmt(C.vEarly, 2)} &rarr; ${fmt(C.vLate, 2)} kPa</b><span>air dryness in the driest month (VPD, ${sgn((C.vLate / C.vEarly - 1) * 100, 0)}%)</span></div>`;
     $('xClimTake').textContent = `The site has grown significantly drier since ${C.y0}, with falling precipitation and thirstier summer air (higher VPD). Mays maintained its soil, forage, and streamflow advantages despite that drying trend.`;
   }
 
@@ -1739,9 +1830,90 @@ const DATA = {"thresholds":{"dry":282,"wet":342},"soil":{"dry":{"20cm":{"mays":1
     cp('bImg05', 'imgM2005'); cp('bImg26', 'imgM2026');
   }
 
+
+  /* STORY (282nd chat): "Two slopes, one storm" cartoon explainer. Every number below comes from DATA (same as the rest of the page). */
+  const STORY_IMG = ['img/story/story_01.jpg', 'img/story/story_02.jpg', 'img/story/story_03.jpg', 'img/story/story_04.jpg', 'img/story/story_05.jpg', 'img/story/story_06.jpg', 'img/story/story_07.jpg', 'img/story/story_08.jpg', 'img/story/story_09.jpg'];
+  const STORY_ALT = ['Cartoon: a rancher and lab scientists look over two neighboring juniper-covered hills while one raindrop falls on each.',
+    'Cartoon: a raindrop caught in the crown of a large juniper fitted with sap-flow sensors; roots pull water from the soil below.',
+    'Cartoon: two people walk a cut hillside with scattered branches; old junipers remain on the rocky ridge.',
+    'Cartoon: on the left a raindrop soaks into moist soil among grass roots; on the right dry cracked soil under a juniper.',
+    'Cartoon: a rancher and a scientist kneel in green grass and wildflowers on the cut watershed.',
+    'Cartoon: water moves through the soil below sagebrush and feeds a small spring and a trough.',
+    'Cartoon: a group studies water running through a wooden flume at the watershed outlet.',
+    'Cartoon: a field worker measures a small juniper sapling among sagebrush while two colleagues watch.',
+    'Cartoon: four people on a rim look across a wide valley with a tower and a satellite overhead.'];
+  let stIdx = 0, stTree = 'mature';
+  function storyPanels() {
+    const V = DATA.v2, F = V.streamflow, M = F.mays, J = F.jensen, ST = DATA.sites, T = V.soil.top50, S = DATA.springs, G = DATA.flowGain, A = DATA.aerial;
+    const sp = DATA.maysSaplings, s0 = sp[0], s1 = sp[sp.length - 1], Z = DATA.maysSapSize, AFm = F.area_ha.mays * 10 / AF_M3;
+    const ac = a => eng() ? fmt(a, 0) + ' acres' : fmt(a * HA_PER_AC, 0) + ' ha';
+    const af = a => eng() ? fmt(a, 1) + ' ac-ft' : fmt(a * AF_M3 / 1000, 1) + ' thousand m³';
+    const gmm = mm => eng() ? fmt(mm * AFm, 1) + ' ac-ft' : fmt(mm * F.area_ha.mays / 100, 1) + ' thousand m³';
+    const ft = m => eng() ? fmt(m / 0.3048, 1) + ' ft' : fmt(m, 2) + ' m';
+    const flowR = S.dryMin30, flowU = eng() ? fmt(flowR, 1) + ' gal/min' : fmt(flowR * 3.78541, 1) + ' L/min';
+    const nwy = M.n_pre + M.n_post;
+    const lit = l => eng() ? fmt(Math.round(l * GAL_L), 0) + ' gal' : fmt(Math.round(l), 0) + ' L';
+    return [
+      { t: 'Two slopes. One storm.', who: 'Central Oregon rancher', say: 'Same storms hit both hills. Let’s see what cutting juniper changes.',
+        chips: [['m', nwy + ' water years', 'measured side by side, 1995 to 2026'], ['', `${ac(ST.mays_ac)} + ${ac(ST.jensen_ac)}`, 'Mays (cut in 2005) and Jensen (left uncut)']],
+        more: `A paired study is a fair test: both watersheds get the same weather, so differences that appear after 2005 point to the cut. Before the cut the two were alike: about ${densTxt(DATA.preMature.mays)} mature junipers on Mays and ${densTxt(DATA.preMature.jensen)} on Jensen.` },
+      { t: 'The juniper umbrella catches the rain.', who: 'Jensen raindrop', water: true, say: 'Hey! I never reached the dirt. This canopy caught me like an umbrella!',
+        chips: [['w', '36–46%', 'of precipitation caught by juniper canopies on two Jensen plots (Ochoa et al. 2018)'], ['', lit(DATA.treeL[stTree]), `water used in a year by one ${({ sapling: 'juniper sapling', young: 'young juniper', mature: 'mature juniper' })[stTree]}`]],
+        tool: true, more: 'Juniper takes water twice: the crown catches rain and snow before it reaches the ground, and the evergreen roots draw soil water whenever the weather allows. <a href="#wateruse">Tree water use, in detail</a>.' },
+      { t: '2005: open the slope, keep the old trees.', who: 'OSU ecohydrologist', say: 'The encroaching junipers come down. The old-growth trees on the rocky ridge stay.',
+        chips: [['m', `${A.c2004}% → ${A.c2006}%`, 'juniper crown cover on Mays, aerial photos 2004 and 2006'], ['', `${M.n_pre} + ${M.n_post}`, 'water years measured before and after the cut']],
+        more: 'Not a clearcut of old woodland: the trunks were removed, branches were left on the ground, and old-growth trees on the rocky upper slopes were left standing. <a href="#photos">See the before-and-after photos</a>.' },
+      { t: 'Green water first: the soil sponge refills.', who: 'Mays raindrop', water: true, say: 'Splash! No umbrella here. I soak right into the soil.',
+        chips: [['m', `${fmt(T.mays, 1)}% vs ${fmt(T.jensen, 1)}%`, `soil water in the top ${eng() ? '20 in' : '50 cm'}, Mays vs Jensen, growing season`], ['', `${T.years_mays_wetter} of ${T.per_year.length}`, 'measured growing seasons with wetter soil on Mays']],
+        more: `“Green water” (in the soil, used by plants) comes before “blue water” (springs and creeks). Mays holds about ${fmt(T.diff_pts, 1)} percentage points more water in the main root zone, about ${eng() ? fmt(T.diff_pts / 100 * 500 / MM_IN, 1) + ' in' : fmt(T.diff_pts / 100 * 500, 0) + ' mm'} of extra stored water.` },
+      { t: 'The grass wakes up.', who: 'Central Oregon rancher', say: 'Look at this grass! Across the draw on Jensen it’s mostly bare ground.',
+        chips: [['m', `${fmt(DATA.herbRatio, 1)}×`, `grass and forb production on Mays compared with Jensen (${DATA.herb.length} survey years)`], ['', herbTxt(DATA.herbDiff, true), 'more forage on Mays, average']],
+        more: 'Clipped before cattle grazing each year, in dry and wet years alike. Sagebrush came back too. <a href="#changes">Forage and shrubs, in detail</a>.' },
+      { t: 'Then blue water: springs hold through drought.', who: 'Mays raindrop', water: true, say: 'The sponge is full, so I head deeper and keep this spring flowing!',
+        chips: [['m', flowU, `Mays spring, lowest 30-day flow in ${S.nDry} dry years after the cut (median)`], ['j', `${S.jZero} of ${S.nPost}`, 'years the Jensen spring dropped to zero flow (after the cut)']],
+        more: `After the cut the Mays shallow wells stood about ${ft(S.wellShiftFt * 0.3048)} higher than before the cut on days when the Jensen wells were at the same level. <a href="#cSprings">Springs, in detail</a>.` },
+      { t: 'The flume scoreboard.', who: 'OSU ecohydrologist', say: `After the cut, Mays streamflow averaged ${fmt(M.post_mean_acft / M.pre_mean_acft, 1)} times its earlier level.`,
+        chips: [['m', `${af(M.pre_mean_acft)} → ${af(M.post_mean_acft)}`, 'Mays average a year, 1995–2005 vs 2006–2026'], ['j', `${af(J.pre_mean_acft)} → ${af(J.post_mean_acft)}`, 'Jensen (uncut), same years'],
+                ['w', gmm(G.wet) + ' / ' + gmm(G.normal) + ' / ' + gmm(G.dry), 'extra Mays streamflow a year in wet / normal / dry years']],
+        more: `Cutting juniper does not make rain: the gains come mostly in normal and wet years. In dry years the extra water stays mainly in the soil, and in ${F.no_flow_both_years.join(', ')} neither flume ran. <a href="#explore">Explore every year</a>.` },
+      { t: 'Plot twist: young junipers are coming back.', who: 'SWCD watershed manager', say: 'Got you! Catching saplings while they’re small beats waiting twenty years.',
+        chips: [['', `${densTxt(s0.v)} → ${densTxt(s1.v)}`, `juniper saplings on Mays, ${s0.y} to ${s1.y}`], ['', `${fmt(Z['2018'].share_ge_150cm * 100, 0)}% → ${fmt(Z['2026'].share_ge_150cm * 100, 0)}%`, `saplings taller than ${eng() ? '5 ft' : '1.5 m'}, 2018 to 2026`]],
+        more: 'A juniper cut is a start, not the finish: as saplings grow, their water use rises. A follow-up treatment is planned on Mays about two decades after the first. <a href="#takehome">Take-home for managers</a>.' },
+      { t: 'Next stop: bigger watersheds across Oregon.', who: 'Lawmaker or funder', say: 'Can Camp Creek’s lessons scale up? Let’s find out.',
+        chips: [['', ac(ST.clover_ac), 'Clover Creek, Crook County'], ['', ac(ST.drewsey_cut_ac), 'Drewsey cuts (Mule Creek and Otis), Harney County']],
+        more: 'Camp Creek shows how the system works. Since 2023 the lab has been testing it on larger watersheds with streamflow, soil-water and weather stations. <a href="#scale-tool">Scale translator</a> &middot; <a href="#next">What’s next</a>.' }
+    ];
+  }
+  function renderStory() {
+    if (!$('stStage')) return;
+    const P = storyPanels(), p = P[stIdx];
+    $('stDots').innerHTML = P.map((q, i) => `<button type="button" role="tab" aria-selected="${i === stIdx}" data-i="${i}" title="${esc(q.t)}"><span>${i + 1}</span>${esc(['Two slopes', 'Umbrella', '2005 cut', 'Soil sponge', 'Grass', 'Springs', 'Flumes', 'Saplings', 'Scaling up'][i])}</button>`).join('');
+    const im = $('stImg'); if (im.getAttribute('src') !== STORY_IMG[stIdx]) { im.src = STORY_IMG[stIdx]; } im.alt = STORY_ALT[stIdx];
+    $('stNo').textContent = `Panel ${stIdx + 1} of ${P.length}`; $('stTitle').textContent = p.t;
+    $('stWho').textContent = p.who; $('stSay').textContent = `“${p.say}”`; $('stWho').parentElement.classList.toggle('water', !!p.water);
+    $('stChips').innerHTML = p.chips.map(c => `<div class="st-chip ${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('');
+    $('stTool').innerHTML = p.tool ? ['sapling', 'young', 'mature'].map(k => `<button type="button" data-tree="${k}" aria-pressed="${k === stTree}">${k[0].toUpperCase() + k.slice(1)} tree</button>`).join('') : '';
+    $('stMore').innerHTML = p.more;
+    $('stPrev').disabled = stIdx === 0; $('stNext').disabled = stIdx === P.length - 1;
+  }
+  const stGo = i => { stIdx = Math.max(0, Math.min(8, i)); renderStory(); };
+  if ($('stStage')) {
+    $('stPrev').addEventListener('click', () => stGo(stIdx - 1)); $('stNext').addEventListener('click', () => stGo(stIdx + 1));
+    $('stDots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) stGo(+b.dataset.i); });
+    $('stTool').addEventListener('click', e => { const b = e.target.closest('button[data-tree]'); if (b) { stTree = b.dataset.tree; renderStory(); } });
+    $('stStage').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stGo(stIdx + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { stGo(stIdx - 1); e.preventDefault(); } });
+    let x0 = null; $('stStage').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $('stStage').addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) stGo(stIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+  /* FACT SHEETS (282nd chat): provisional packet FS-01..FS-09, files in factsheets/ next to the page */
+  const FS_VER = 'v0.7';
+  const FS_LIST = [['FS-01', 'More water in the creek'], ['FS-02', 'How much water juniper uses'], ['FS-03', 'Soil water in drought years'], ['FS-04', 'Springs and shallow groundwater'],
+    ['FS-05', 'More grass, more forage'], ['FS-06', 'Juniper is coming back'], ['FS-07', 'Soil carbon (provisional values)'], ['FS-08', 'A drying climate'], ['FS-09', 'Satellite tools (provisional values)']];
+  if ($('fsList')) $('fsList').innerHTML = FS_LIST.map(([id, t]) => `<li><a href="factsheets/${id}_${FS_VER}_PROVISIONAL.pdf" download><b>${id}</b>${t}<i>PDF, 1 page</i></a></li>`).join('');
+
   function renderAll() {
     renderAbout(); drawPicks(); renderWaterUse(); renderSteps(); renderSize(); renderSizeSlide();
-    renderChanges(); renderSprings(); syncYear(); renderScale(); renderNextAndTake(); addAlts(); renderBrief();
+    renderChanges(); renderSprings(); syncYear(); renderScale(); renderNextAndTake(); addAlts(); renderBrief(); renderStory();
   }
   function setUnits(u) {
     units = u; try { localStorage.setItem('ccpwsUnits2', u); } catch (e) {}
