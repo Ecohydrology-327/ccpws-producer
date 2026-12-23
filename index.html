@@ -484,6 +484,8 @@ th { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
 .st-bubble { position: relative; background: var(--band); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
 .st-bubble::after { content: ""; position: absolute; left: 22px; bottom: -9px; width: 14px; height: 14px; background: var(--band); border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); transform: rotate(45deg); }
 .st-bubble.water { background: #E3F2FA; border-color: #8CC3E3; } .st-bubble.water::after { background: #E3F2FA; border-color: #8CC3E3; }
+/* Dark water bubble: both the system dark setting and the page's own dark toggle (fix 2026-12-23, Extension reviewer: light-blue bubble with light text in system dark mode) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .st-bubble.water, :root:not([data-theme="light"]) .st-bubble.water::after { background: #17303D; border-color: #2E5D78; } }
 :root[data-theme="dark"] .st-bubble.water, :root[data-theme="dark"] .st-bubble.water::after { background: #17303D; border-color: #2E5D78; }
 .st-who { display: block; font: 700 0.75rem/1.2 var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .st-say { display: block; font-size: 1.02rem; font-style: italic; margin-top: 3px; }
